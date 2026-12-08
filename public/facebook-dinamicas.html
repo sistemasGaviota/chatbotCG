@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Casa Gaviota — Dinámicas de Facebook (Mockup)</title>
+  <title>Casa Gaviota — Dinámicas de Facebook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -145,6 +145,23 @@
       z-index: 2;
     }
 
+    .standalone-user {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      margin-top: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .standalone-user b {
+      display: block;
+      font-size: 0.88rem;
+    }
+
     .standalone-nav {
       display: flex;
       flex-direction: column;
@@ -231,22 +248,80 @@
       display: none !important;
     }
 
-    .fb-mockup-banner {
+    /* Login */
+    .fb-login-box {
+      max-width: 440px;
+      margin: 36px auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(58, 36, 48, 0.08);
+    }
+
+    .fb-login-box h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.6rem;
+      color: var(--fb-blue-dark);
+      margin-bottom: 6px;
+    }
+
+    .fb-login-box p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .fb-login-alt {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fb-login-alt button {
+      border: none;
+      background: transparent;
+      color: var(--fb-blue-dark);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fb-login-alt button:hover {
+      text-decoration: underline;
+    }
+
+    /* Barra de estado de conexión */
+    .fb-conn-bar {
       background: linear-gradient(90deg, #E8F1FD 0%, #FDF4F8 100%);
       border: 1px solid #C5DCFA;
       border-radius: 14px;
-      padding: 13px 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: #263B59;
     }
 
-    .fb-mockup-banner strong {
-      color: var(--fb-blue-dark);
+    .fb-conn-bar.live {
+      background: linear-gradient(90deg, #E1F5F4 0%, #E8F1FD 100%);
+      border-color: #A4DDD9;
+      color: #0E5860;
+    }
+
+    .fb-conn-bar.error {
+      background: #FFF1F3;
+      border-color: #F5BCC7;
+      color: #9A1B32;
     }
 
     .fb-topbar {
@@ -278,26 +353,6 @@
       flex-wrap: wrap;
     }
 
-    .fb-conn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--fb-pale);
-      color: var(--fb-blue-dark);
-      border: 1px solid #BFD7FA;
-    }
-
-    .fb-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--fb-blue);
-    }
-
     /* Botones */
     .fb-btn {
       display: inline-flex;
@@ -315,12 +370,17 @@
       text-decoration: none;
     }
 
+    .fb-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .fb-btn.primary {
       background: var(--fb-blue);
       color: #ffffff;
     }
 
-    .fb-btn.primary:hover {
+    .fb-btn.primary:hover:not(:disabled) {
       background: var(--fb-blue-dark);
     }
 
@@ -329,7 +389,7 @@
       color: #ffffff;
     }
 
-    .fb-btn.brand:hover {
+    .fb-btn.brand:hover:not(:disabled) {
       background: var(--primary-hover);
     }
 
@@ -339,7 +399,7 @@
       border-color: #C7DCFA;
     }
 
-    .fb-btn.secondary:hover {
+    .fb-btn.secondary:hover:not(:disabled) {
       background: #DCEBFF;
     }
 
@@ -349,7 +409,7 @@
       border-color: var(--border);
     }
 
-    .fb-btn.ghost:hover {
+    .fb-btn.ghost:hover:not(:disabled) {
       background: #FAF0F5;
     }
 
@@ -359,7 +419,7 @@
       border-color: #F6C2CB;
     }
 
-    .fb-btn.danger:hover {
+    .fb-btn.danger:hover:not(:disabled) {
       background: #FFE2E7;
     }
 
@@ -451,7 +511,7 @@
       box-shadow: 0 6px 22px rgba(58, 36, 48, 0.04);
     }
 
-    /* Aviso informativo de capacidades reales de Facebook */
+    /* Aviso informativo */
     .fb-info-strip {
       background: #F6FAFF;
       border: 1px solid #CEE0FA;
@@ -614,7 +674,7 @@
       line-height: 1.4;
     }
 
-    /* Grid de publicaciones de Facebook */
+    /* Grid de publicaciones */
     .fb-feed-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
@@ -643,7 +703,7 @@
 
     .fb-media-box {
       position: relative;
-      height: 158px;
+      height: 162px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -653,11 +713,30 @@
       overflow: hidden;
     }
 
+    .fb-media-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .fb-media-title {
+      position: relative;
+      z-index: 0;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      line-height: 1.25;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
     .fb-media-type-pill {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(20, 24, 35, 0.72);
+      z-index: 2;
+      background: rgba(20, 24, 35, 0.76);
       color: #ffffff;
       padding: 4px 9px;
       border-radius: 999px;
@@ -670,6 +749,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
+      z-index: 2;
       background: #16aab4;
       color: #ffffff;
       padding: 4px 9px;
@@ -680,13 +760,6 @@
 
     .fb-media-status-pill.paused {
       background: #8A7480;
-    }
-
-    .fb-media-title {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      line-height: 1.25;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
     .fb-feed-body {
@@ -745,6 +818,8 @@
       width: 78px;
       height: 78px;
       border-radius: 12px;
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -755,6 +830,15 @@
       text-align: center;
       padding: 6px;
       flex-shrink: 0;
+    }
+
+    .fb-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
     }
 
     .fb-thumb .ico {
@@ -1026,13 +1110,6 @@
       align-items: end;
     }
 
-    .fb-row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-
     .fb-selected-post {
       display: flex;
       align-items: center;
@@ -1095,7 +1172,6 @@
       border-color: #F5BCC7;
     }
 
-    /* Tarjetas de modo de entrega (Paso 5 Facebook) */
     .fb-mode-cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1257,6 +1333,8 @@
 
     .fb-sim-post-media {
       height: 92px;
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1265,6 +1343,14 @@
       font-size: 0.95rem;
       padding: 10px;
       text-align: center;
+    }
+
+    .fb-sim-post-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .fb-sim-post-cap {
@@ -1304,26 +1390,12 @@
       padding: 7px 10px;
       font-size: 0.74rem;
       line-height: 1.38;
-      position: relative;
     }
 
     .fb-cmt-bubble strong {
       display: block;
       font-size: 0.73rem;
       margin-bottom: 2px;
-    }
-
-    .fb-like-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #E8F1FD;
-      color: var(--fb-blue-dark);
-      font-size: 0.68rem;
-      font-weight: 700;
     }
 
     .fb-cmt-reply {
@@ -1353,7 +1425,6 @@
       color: #A61C34;
     }
 
-    /* Burbujas Messenger */
     .fb-msg-stream {
       display: flex;
       flex-direction: column;
@@ -1541,7 +1612,6 @@
       }
 
       .fb-row-2,
-      .fb-row-3,
       .fb-mode-cards,
       .fb-link-row {
         grid-template-columns: 1fr;
@@ -1568,7 +1638,9 @@
 
         <div class="standalone-eyebrow">Módulo separado · Facebook</div>
         <h1>Dinámicas de<br>Facebook</h1>
-        <p>Automatiza comentarios en publicaciones, Reels y Live de la Página, o palabras clave en Messenger.</p>
+        <p>Automatiza comentarios en publicaciones, álbumes, Reels y Live de la Página, o palabras clave en Messenger.</p>
+
+        <div id="fbSidebarUser" class="standalone-user fb-hidden"></div>
 
         <nav class="standalone-nav">
           <button type="button" class="standalone-nav-item active" id="fbNavPosts"
@@ -1597,16 +1669,21 @@
           <a class="standalone-nav-item" href="admin.html">
             <span>⬅️</span> Volver al panel principal
           </a>
+          <button type="button" class="standalone-nav-item fb-hidden" id="fbNavCerrarSesion"
+            onclick="FB_DINAMICAS.cerrarSesion()">
+            <span>🚪</span> Cerrar sesión
+          </button>
         </nav>
       </div>
 
       <div class="standalone-diff-list">
-        <strong>Qué cambia respecto a Instagram:</strong>
+        <strong>Capacidades reales en Facebook:</strong>
         <ul>
-          <li>✅ <strong>Fotos, Reels, Álbumes y En Vivo (Live)</strong></li>
+          <li>✅ <strong>Fotos, Álbumes, Reels y En Vivo</strong></li>
           <li>✅ <strong>Palabras clave en Messenger</strong></li>
           <li>✅ <strong>Botón puente</strong> (abre ventana 24 h)</li>
-          <li>ℹ️ Sin reacciones por API ni Follow-gate/Historias (reglas de Meta en FB)</li>
+          <li>✅ <strong>Máximo 3 botones</strong> por tarjeta (límite Meta)</li>
+          <li>ℹ️ Sin reacciones por API ni Follow-gate/Historias</li>
         </ul>
       </div>
     </aside>
@@ -1616,425 +1693,451 @@
            INICIO TRASPASABLE A admin.html (HTML)
            ═══════════════════════════════════════════════════════════════════════ -->
       <section class="fb-wrap" id="fbDinamicasRoot">
-        <div class="fb-mockup-banner">
-          <div>
-            🧪 <strong>Modo Mockup interactivo:</strong> esta pantalla usa publicaciones y datos de ejemplo guardados en tu navegador (<code>localStorage</code>) para que pruebes el diseño y el simulador de Messenger antes de conectarlo al servidor.
-          </div>
-          <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.restaurarDemo()">↻ Restaurar ejemplos</button>
-        </div>
-
-        <div class="fb-topbar">
-          <div>
-            <h2>Dinámicas de Facebook &amp; Messenger</h2>
-            <p>Configura respuestas automáticas a comentarios de la Página o palabras clave en Messenger sin interferir con Gavi.</p>
-          </div>
-          <div class="fb-top-actions">
-            <span class="fb-conn-pill"><span class="fb-dot"></span> Página demo · Casa Gaviota A.C.</span>
-            <button type="button" class="fb-btn primary" onclick="FB_DINAMICAS.abrirFormularioNueva('post')">+ Nueva dinámica</button>
-          </div>
-        </div>
-
         <div id="fbAlert" class="fb-alert fb-hidden"></div>
 
-        <!-- Navegación principal -->
-        <div class="fb-tabs" id="fbMainTabs">
-          <button type="button" class="fb-tab active" data-tab="posts" onclick="FB_DINAMICAS.cambiarVista('posts')">
-            📘 Publicaciones de Facebook <span class="fb-tab-count" id="fbCountPosts">0</span>
-          </button>
-          <button type="button" class="fb-tab" data-tab="live" onclick="FB_DINAMICAS.cambiarVista('live')">
-            🔴 En Vivo (Live) <span class="fb-tab-count" id="fbCountLive">0</span>
-          </button>
-          <button type="button" class="fb-tab" data-tab="messenger" onclick="FB_DINAMICAS.cambiarVista('messenger')">
-            💬 Palabras clave en Messenger <span class="fb-tab-count" id="fbCountMessenger">0</span>
-          </button>
-          <button type="button" class="fb-tab" data-tab="lista" onclick="FB_DINAMICAS.cambiarVista('lista')">
-            ⚡ Dinámicas configuradas <span class="fb-tab-count" id="fbCountLista">0</span>
-          </button>
-        </div>
-
-        <!-- ─── VISTA 1: PUBLICACIONES DE FACEBOOK ─── -->
-        <div id="fbVistaPosts" class="fb-card">
-          <div class="fb-info-strip">
-            <strong>¿Cómo funciona en Facebook?</strong> Cuando alguien comenta tu palabra clave en una publicación (Foto, Video/Reel, Álbum, Live o Texto), la Página puede responder públicamente al comentario y enviar un <strong>Private Reply por Messenger</strong> (hasta 750/hora, $0 costo API).
-            <br><span style="color:#516582;">ℹ️ <strong>Nota sobre Historias y reacciones en Facebook:</strong> Meta no envía avisos (webhooks) para respuestas a Historias en Páginas de Facebook ni permite dar reacciones/Me gusta a comentarios por API, por eso aquí nos enfocamos en Publicaciones (incluidos En Vivo) y Messenger directo.</span>
-          </div>
-
-          <div class="fb-global-banner">
-            <div>
-              <h3>🌐 Cualquier publicación de la Página (<code>*</code>)</h3>
-              <p>Aplica una misma palabra clave a todos tus posts, Reels y transmisiones en vivo de Facebook sin configurarlos uno por uno.</p>
-            </div>
-            <button type="button" class="fb-btn secondary" onclick="FB_DINAMICAS.crearDesdePost('*')">Configurar dinámica global</button>
-          </div>
-
-          <div class="fb-toolbar">
-            <div class="fb-filter-group">
-              <select id="fbFeedTipo" class="fb-select fb-select-inline" onchange="FB_DINAMICAS.renderFeed()">
-                <option value="todos">Todos los tipos</option>
-                <option value="PHOTO">🖼️ Fotos</option>
-                <option value="VIDEO">🎬 Videos y Reels</option>
-                <option value="ALBUM">🗂️ Álbumes</option>
-                <option value="LIVE">🔴 En vivo (Live)</option>
-                <option value="STATUS">📝 Texto / Enlace</option>
-              </select>
-              <input type="search" id="fbFeedBusqueda" class="fb-input fb-search-inline"
-                placeholder="Buscar publicación..." oninput="FB_DINAMICAS.renderFeed()">
-            </div>
-            <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.simularRefresco()">↻ Actualizar publicaciones</button>
-          </div>
-
-          <div id="fbFeedGrid" class="fb-feed-grid"></div>
-        </div>
-
-        <!-- ─── VISTA 1B: EN VIVO (FACEBOOK LIVE) ─── -->
-        <div id="fbVistaLive" class="fb-card fb-hidden">
-          <div class="fb-info-strip">
-            <strong>🔴 Dinámicas en transmisiones En Vivo (Facebook Live):</strong> los comentarios que la audiencia escribe durante el Live llegan en tiempo real por el webhook <code>feed</code> y disparan el <strong>Private Reply por Messenger</strong> al instante (y si el Live queda guardado como video, sigue respondiendo hasta por 7 días).
-            <br><span style="color:#516582;">💡 <strong>Tip práctico:</strong> prepara tu dinámica <strong>antes de salir al aire</strong> usando <code>🔴 Próximo / Cualquier En Vivo (*live)</code> con una palabra clave única (ej. <code>GUIA</code> o <code>TALLER</code>) y apaga la respuesta pública si prefieres no llenar el chat del Live.</span>
-          </div>
-
-          <div class="fb-global-banner" style="background:linear-gradient(135deg, #FFF1F2 0%, #FDF4F8 100%); border-color:#F5B7C2;">
-            <div>
-              <h3 style="color:#B4233C;">🔴 Próximo / Cualquier En Vivo (<code>*live</code>)</h3>
-              <p>Déjala lista antes de iniciar tu transmisión en vivo para enviar guías, enlaces o invitaciones por Messenger en tiempo real.</p>
-            </div>
-            <button type="button" class="fb-btn brand" onclick="FB_DINAMICAS.abrirFormularioNueva('live')">+ Preparar dinámica para En Vivo</button>
-          </div>
-
-          <div id="fbLiveList" class="fb-list"></div>
-        </div>
-
-        <!-- ─── VISTA 2: PALABRAS CLAVE EN MESSENGER ─── -->
-        <div id="fbVistaMessenger" class="fb-card fb-hidden">
-          <div class="fb-info-strip">
-            <strong>💬 Disparadores por palabra clave en Messenger (Inbox directo):</strong> ideal para campañas, códigos QR o transmisiones donde dices <em>"escríbenos TALLER por Messenger"</em>.
-            <br><span style="color:#516582;">🛡️ <strong>Protección para Gavi:</strong> requiere palabra clave explícita (nunca "cualquier mensaje"), solo actúa si la usuaria no está dentro de un formulario de Gavi y <strong>jamás intercepta mensajes de emergencia/crisis</strong>. Como la usuaria inició el chat, la ventana de 24 h ya está abierta para enviar Pasos 6 → 7 → 8 seguidos.</span>
-          </div>
-
-          <div class="fb-global-banner">
-            <div>
-              <h3>💬 Crear dinámica de Messenger Inbox</h3>
-              <p>Responde automáticamente con información, botones, Podcast y mensaje extra cuando alguien escriba una palabra clave específica en el chat de la Página.</p>
-            </div>
-            <button type="button" class="fb-btn primary" onclick="FB_DINAMICAS.abrirFormularioNueva('messenger')">+ Nueva palabra clave en Messenger</button>
-          </div>
-
-          <div id="fbMessengerList" class="fb-list"></div>
-        </div>
-
-        <!-- ─── VISTA 3: DINÁMICAS CONFIGURADAS ─── -->
-        <div id="fbVistaLista" class="fb-card fb-hidden">
-          <div id="fbStats" class="fb-stats"></div>
-
-          <div class="fb-toolbar">
-            <div class="fb-filter-group">
-              <button type="button" class="fb-pill-filter active" data-filtro="todas" onclick="FB_DINAMICAS.filtrar('todas', this)">Todas</button>
-              <button type="button" class="fb-pill-filter" data-filtro="activas" onclick="FB_DINAMICAS.filtrar('activas', this)">Activas</button>
-              <button type="button" class="fb-pill-filter" data-filtro="pausadas" onclick="FB_DINAMICAS.filtrar('pausadas', this)">Pausadas</button>
-            </div>
-            <div class="fb-filter-group">
-              <select id="fbListaOrigen" class="fb-select fb-select-inline" onchange="FB_DINAMICAS.renderLista()">
-                <option value="todos">Todo (Posts, En Vivo y Messenger)</option>
-                <option value="post">📘 Solo Publicaciones</option>
-                <option value="live">🔴 Solo En Vivo (Live)</option>
-                <option value="messenger">💬 Solo Messenger Inbox</option>
-                <option value="PHOTO">🖼️ Solo Fotos</option>
-                <option value="VIDEO">🎬 Solo Videos / Reels</option>
-                <option value="ALBUM">🗂️ Solo Álbumes</option>
-                <option value="STATUS">📝 Solo Texto / Enlace</option>
-                <option value="GLOBAL">🌐 Solo Globales (* / *live)</option>
-              </select>
-              <input type="search" id="fbBusqueda" class="fb-input fb-search-inline"
-                placeholder="Buscar dinámica o palabra..." oninput="FB_DINAMICAS.renderLista()">
-            </div>
-          </div>
-
-          <div id="fbLista" class="fb-list"></div>
-        </div>
-
-        <!-- ─── VISTA 4: EDITOR + SIMULADOR FACEBOOK/MESSENGER ─── -->
-        <div id="fbVistaEditor" class="fb-card fb-hidden">
-          <div class="fb-toolbar" style="margin-bottom: 18px;">
-            <div>
-              <h3 id="fbEditorTitulo" style="font-family:var(--font-display); font-weight:400; font-size:1.55rem; color:var(--fb-blue-dark);">Nueva dinámica de Facebook</h3>
-              <p id="fbEditorSub" style="font-size:0.83rem; color:var(--text-muted);">Configura las reglas y prueba el flujo en vivo en el simulador de la derecha.</p>
-            </div>
-            <button type="button" class="fb-btn ghost" onclick="FB_DINAMICAS.volverDesdeEditor()">← Volver</button>
-          </div>
-
-          <form id="fbForm" class="fb-editor-layout" onsubmit="FB_DINAMICAS.guardarFormulario(event)">
-            <input type="hidden" id="fbId">
-
-            <div>
-              <!-- Paso 1: Origen -->
-              <div class="fb-section">
-                <div class="fb-section-head">
-                  <div class="fb-section-title"><span class="fb-step-num">1</span> <span id="fbPaso1Label">Publicación de Facebook</span></div>
-                  <button type="button" id="fbCambiarPostBtn" class="fb-btn secondary sm" onclick="FB_DINAMICAS.abrirSelectorPosts()">Cambiar publicación</button>
-                </div>
-                <div id="fbPostSeleccionadoBox"></div>
+        <!-- ─── ACCESO AL PANEL (comparte sesión con admin.html e instagram-dinamicas.html) ─── -->
+        <div id="fbVistaLogin" class="fb-hidden">
+          <div class="fb-login-box">
+            <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--fb-blue); font-weight:700; margin-bottom:4px;">Conexión segura</div>
+            <h3>Inicia sesión para cargar Facebook</h3>
+            <p id="fbLoginAyuda">Usa el mismo acceso del panel interno (si entraste primero por <code>admin.html</code> o <code>instagram-dinamicas.html</code> en esta pestaña, se conecta automático).</p>
+            <div id="fbLoginErr" class="fb-alert err fb-hidden" style="margin-bottom:12px;"></div>
+            <form onsubmit="FB_DINAMICAS.iniciarSesion(event)">
+              <div class="fb-field" id="fbLoginCorreoWrap">
+                <label for="fbLoginCorreo">Correo</label>
+                <input type="text" id="fbLoginCorreo" class="fb-input" autocomplete="username" placeholder="tucorreo@casagaviota.org.mx">
               </div>
-
-              <!-- Paso 2: Datos básicos y vigencia -->
-              <div class="fb-section">
-                <div class="fb-section-head">
-                  <div class="fb-section-title"><span class="fb-step-num">2</span> Datos básicos y vigencia</div>
-                  <button type="button" class="fb-info-btn" onclick="FB_DINAMICAS.toggleInfo('fbInfoPaso2', this)">i</button>
-                </div>
-                <div id="fbInfoPaso2" class="fb-info-box fb-hidden">
-                  La fecha y hora de pausa usan horario de <strong>Ciudad de México (CDMX)</strong>. Si las dejas vacías, la dinámica permanecerá activa hasta que la pauses manualmente.
-                </div>
-
-                <div class="fb-row-2">
-                  <div class="fb-field">
-                    <label for="fbNombre">Nombre interno de la dinámica *</label>
-                    <input type="text" id="fbNombre" class="fb-input" placeholder="Ej. Convocatoria Taller Mayo FB" required oninput="FB_DINAMICAS.actualizarPreview()">
-                  </div>
-                  <div class="fb-field">
-                    <label class="fb-switch-wrap" style="padding: 9px 0;">
-                      <span class="fb-switch">
-                        <input type="checkbox" id="fbActiva" checked onchange="FB_DINAMICAS.actualizarPreview()">
-                        <span class="fb-slider"></span>
-                      </span>
-                      <span>Dinámica activa</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="fb-row-2" style="margin-top: 8px;">
-                  <div class="fb-field">
-                    <label for="fbExpira">Pausar automáticamente el (opcional)</label>
-                    <input type="date" id="fbExpira" class="fb-input" onchange="FB_DINAMICAS.actualizarPreview()">
-                  </div>
-                  <div class="fb-field">
-                    <label for="fbExpiraHora">Hora de pausa (CDMX, opcional)</label>
-                    <input type="time" id="fbExpiraHora" class="fb-input" onchange="FB_DINAMICAS.actualizarPreview()">
-                  </div>
-                </div>
+              <div class="fb-field">
+                <label for="fbLoginPass" id="fbLoginPassLabel">Contraseña</label>
+                <input type="password" id="fbLoginPass" class="fb-input" required autocomplete="current-password" placeholder="Tu contraseña">
               </div>
+              <button type="submit" id="fbLoginBtn" class="fb-btn primary" style="width:100%; margin-top:6px;">Entrar y cargar Facebook</button>
+            </form>
+            <div class="fb-login-alt">
+              <button type="button" id="fbToggleEmergenciaBtn" onclick="FB_DINAMICAS.toggleEmergencia()">Acceso de emergencia</button>
+              <button type="button" onclick="FB_DINAMICAS.entrarModoDemo()">Ver con datos de ejemplo</button>
+            </div>
+          </div>
+        </div>
 
-              <!-- Paso 3: Palabras clave -->
-              <div class="fb-section">
-                <div class="fb-section-head">
-                  <div class="fb-section-title"><span class="fb-step-num">3</span> <span id="fbPaso3Label">Palabras clave en comentarios</span></div>
-                </div>
-                <div class="fb-row-2">
-                  <div class="fb-field">
-                    <label for="fbModo">Modo de coincidencia</label>
-                    <select id="fbModo" class="fb-select" onchange="FB_DINAMICAS.alCambiarModo()">
-                      <option value="contiene">Contiene alguna palabra clave</option>
-                      <option value="exacta">Coincidencia exacta</option>
-                      <option value="cualquiera" id="fbOptCualquiera">Cualquier comentario en esta publicación</option>
-                    </select>
-                  </div>
-                  <div class="fb-field" id="fbPalabrasWrap">
-                    <label for="fbPalabras">Palabras clave (separadas por coma) *</label>
-                    <input type="text" id="fbPalabras" class="fb-input" placeholder="Ej. taller, info, quiero" oninput="FB_DINAMICAS.actualizarChipsPalabras()">
-                  </div>
-                </div>
-                <div id="fbPalabrasChips" class="fb-chips" style="margin-top: 8px;"></div>
+        <!-- ─── APLICACIÓN PRINCIPAL ─── -->
+        <div id="fbAppWrap" class="fb-wrap fb-hidden">
+          <div id="fbConnBar" class="fb-conn-bar"></div>
+
+          <div class="fb-topbar">
+            <div>
+              <h2>Dinámicas de Facebook &amp; Messenger</h2>
+              <p>Configura respuestas automáticas a comentarios de la Página, En Vivos o palabras clave en Messenger sin interferir con Gavi.</p>
+            </div>
+            <div class="fb-top-actions">
+              <button type="button" class="fb-btn primary" onclick="FB_DINAMICAS.abrirFormularioNueva('post')">+ Nueva dinámica</button>
+            </div>
+          </div>
+
+          <!-- Navegación principal -->
+          <div class="fb-tabs" id="fbMainTabs">
+            <button type="button" class="fb-tab active" data-tab="posts" onclick="FB_DINAMICAS.cambiarVista('posts')">
+              📘 Publicaciones de Facebook <span class="fb-tab-count" id="fbCountPosts">0</span>
+            </button>
+            <button type="button" class="fb-tab" data-tab="live" onclick="FB_DINAMICAS.cambiarVista('live')">
+              🔴 En Vivo (Live) <span class="fb-tab-count" id="fbCountLive">0</span>
+            </button>
+            <button type="button" class="fb-tab" data-tab="messenger" onclick="FB_DINAMICAS.cambiarVista('messenger')">
+              💬 Palabras clave en Messenger <span class="fb-tab-count" id="fbCountMessenger">0</span>
+            </button>
+            <button type="button" class="fb-tab" data-tab="lista" onclick="FB_DINAMICAS.cambiarVista('lista')">
+              ⚡ Dinámicas configuradas <span class="fb-tab-count" id="fbCountLista">0</span>
+            </button>
+          </div>
+
+          <!-- ─── VISTA 1: PUBLICACIONES DE FACEBOOK ─── -->
+          <div id="fbVistaPosts" class="fb-card">
+            <div class="fb-info-strip">
+              <strong>¿Cómo funciona en Facebook?</strong> Cuando alguien comenta tu palabra clave en una publicación (Foto, Álbum, Video/Reel, Live o Texto), la Página responde públicamente (opcional) y envía un <strong>Private Reply por Messenger</strong> (hasta 750/hora, $0 costo API).
+              <br><span style="color:#516582;">ℹ️ <strong>Nota:</strong> Meta no envía webhooks para Historias de Páginas de Facebook ni permite reacciones/Me gusta a comentarios por API.</span>
+            </div>
+
+            <div class="fb-global-banner">
+              <div>
+                <h3>🌐 Cualquier publicación de la Página (<code>*</code>)</h3>
+                <p>Aplica una misma palabra clave a todos tus posts, álbumes, Reels y transmisiones en vivo de Facebook sin configurarlos uno por uno.</p>
               </div>
+              <button type="button" class="fb-btn secondary" onclick="FB_DINAMICAS.crearDesdePost('*')">Configurar dinámica global</button>
+            </div>
 
-              <!-- Paso 4: Respuesta pública al comentario (solo publicaciones) -->
-              <div class="fb-section" id="fbSecPaso4">
-                <div class="fb-section-head">
-                  <div class="fb-section-title"><span class="fb-step-num">4</span> Respuesta pública al comentario</div>
-                  <button type="button" class="fb-info-btn" onclick="FB_DINAMICAS.toggleInfo('fbInfoPaso4', this)">i</button>
-                </div>
-                <div id="fbInfoPaso4" class="fb-info-box fb-hidden">
-                  La Página responde el comentario eligiendo una variante al azar (anti-spam) y puedes apagar esta opción si prefieres solo enviar el mensaje privado por Messenger. Se ignoran automáticamente comentarios de la propia Página, de otras Páginas y respuestas anidadas. <em>(Nota: Meta no permite enviar reacciones/Me gusta a comentarios por API.)</em>
-                </div>
-
-                <div class="fb-field" style="margin-bottom:14px;">
-                  <label class="fb-switch-wrap">
-                    <span class="fb-switch">
-                      <input type="checkbox" id="fbResponderPublico" checked onchange="FB_DINAMICAS.toggleRespuestasPublicas()">
-                      <span class="fb-slider"></span>
-                    </span>
-                    <span>💬 Responder públicamente al comentario</span>
-                  </label>
-                </div>
-
-                <div id="fbRespuestasWrap">
-                  <div id="fbRespuestasList"></div>
-                  <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.agregarRespuesta()">+ Agregar variante de respuesta</button>
-                  <div class="fb-help">Se elegirá una variante al azar en cada comentario para evitar que parezca spam.</div>
-                </div>
+            <div class="fb-toolbar">
+              <div class="fb-filter-group">
+                <select id="fbFeedTipo" class="fb-select fb-select-inline" onchange="FB_DINAMICAS.renderFeed()">
+                  <option value="todos">Todos los tipos</option>
+                  <option value="PHOTO">🖼️ Fotos</option>
+                  <option value="VIDEO">🎬 Videos y Reels</option>
+                  <option value="ALBUM">🗂️ Álbumes</option>
+                  <option value="LIVE">🔴 En vivo (Live)</option>
+                  <option value="STATUS">📝 Texto / Enlace</option>
+                </select>
+                <input type="search" id="fbFeedBusqueda" class="fb-input fb-search-inline"
+                  placeholder="Buscar publicación..." oninput="FB_DINAMICAS.renderFeed()">
               </div>
+              <button type="button" id="fbBtnRefrescarFeed" class="fb-btn ghost sm" onclick="FB_DINAMICAS.cargarPostsReales({ refresh: true })">↻ Actualizar desde FB</button>
+            </div>
 
-              <!-- Paso 5: Modo de entrega en Messenger (NO Follow-gate) -->
-              <div class="fb-section" id="fbSecPaso5">
-                <div class="fb-section-head">
-                  <div class="fb-section-title"><span class="fb-step-num">5</span> Modo de envío por Messenger</div>
-                  <button type="button" class="fb-info-btn" onclick="FB_DINAMICAS.toggleInfo('fbInfoPaso5', this)">i</button>
-                </div>
-                <div id="fbInfoPaso5" class="fb-info-box fb-hidden">
-                  En Facebook, Meta <strong>no permite verificar por API</strong> si una persona dio "Me gusta" o sigue la Página (política anti <em>like-gating</em>).
-                  <br>• <strong>Entrega directa:</strong> manda 1 solo Private Reply con el Paso 6.
-                  <br>• <strong>Mensaje puente con botón:</strong> manda primero un saludo con botón interactivo; al tocarlo se abre la <strong>ventana de 24 h de Messenger</strong> y el bot puede enviar secuencialmente <strong>Paso 6 → Paso 7 (Podcast) → Paso 8 (Extra)</strong>.
-                </div>
+            <div id="fbFeedGrid" class="fb-feed-grid"></div>
+            <div id="fbCargarMasWrap" style="text-align:center; margin-top:16px;" class="fb-hidden">
+              <button type="button" id="fbCargarMasBtn" class="fb-btn ghost" onclick="FB_DINAMICAS.cargarMasPosts()">Cargar más publicaciones</button>
+            </div>
+          </div>
 
-                <div class="fb-mode-cards">
-                  <button type="button" class="fb-mode-card" id="fbModeDirecto" onclick="FB_DINAMICAS.seleccionarModoEntrega('directo')">
-                    <strong>⚡ Entrega directa (1 mensaje)</strong>
-                    <span>Envía directo el Paso 6 en 1 Private Reply. Ideal para entregar un enlace rápido sin clics extra.</span>
-                  </button>
-                  <button type="button" class="fb-mode-card active" id="fbModePuente" onclick="FB_DINAMICAS.seleccionarModoEntrega('puente')">
-                    <strong>💬 Mensaje puente con botón</strong>
-                    <span>Abre ventana de 24 h al tocar el botón y permite enviar Pasos 6 → 7 (Podcast) → 8 (Extra).</span>
-                  </button>
-                </div>
+          <!-- ─── VISTA 1B: EN VIVO (FACEBOOK LIVE) ─── -->
+          <div id="fbVistaLive" class="fb-card fb-hidden">
+            <div class="fb-info-strip">
+              <strong>🔴 Dinámicas en transmisiones En Vivo (Facebook Live):</strong> los comentarios durante el Live llegan en tiempo real por el webhook <code>feed</code> y disparan el <strong>Private Reply por Messenger</strong> al instante (y si queda guardado como video, sigue respondiendo hasta por 7 días).
+              <br><span style="color:#516582;">💡 <strong>Tip práctico:</strong> prepara tu dinámica <strong>antes de salir al aire</strong> usando <code>🔴 Próximo / Cualquier En Vivo (*live)</code> con una palabra clave única (ej. <code>GUIA</code>) y apaga la respuesta pública si prefieres no llenar el chat del Live.</span>
+            </div>
 
-                <div id="fbPuenteFields" class="fb-subbox">
-                  <div class="fb-field">
-                    <label for="fbMsgInicial">Mensaje inicial en Messenger (Private Reply)</label>
-                    <textarea id="fbMsgInicial" class="fb-textarea" maxlength="640" oninput="FB_DINAMICAS.actualizarPreview()"
-                      placeholder="¡Hola! 💙 Gracias por comentar en Casa Gaviota. Toca el botón de abajo para enviarte la información:"></textarea>
+            <div class="fb-global-banner" style="background:linear-gradient(135deg, #FFF1F2 0%, #FDF4F8 100%); border-color:#F5B7C2;">
+              <div>
+                <h3 style="color:#B4233C;">🔴 Próximo / Cualquier En Vivo (<code>*live</code>)</h3>
+                <p>Déjala lista antes de iniciar tu transmisión en vivo para enviar guías, enlaces o invitaciones por Messenger en tiempo real.</p>
+              </div>
+              <button type="button" class="fb-btn brand" onclick="FB_DINAMICAS.abrirFormularioNueva('live')">+ Preparar dinámica para En Vivo</button>
+            </div>
+
+            <div id="fbLiveList" class="fb-list"></div>
+          </div>
+
+          <!-- ─── VISTA 2: PALABRAS CLAVE EN MESSENGER ─── -->
+          <div id="fbVistaMessenger" class="fb-card fb-hidden">
+            <div class="fb-info-strip">
+              <strong>💬 Disparadores por palabra clave en Messenger (Inbox directo):</strong> ideal para campañas, códigos QR o transmisiones donde dices <em>"escríbenos TALLER por Messenger"</em>.
+              <br><span style="color:#516582;">🛡️ <strong>Protección para Gavi:</strong> requiere palabra clave explícita (nunca "cualquier mensaje"), solo actúa si la usuaria no está dentro de un formulario de Gavi y <strong>jamás intercepta mensajes de emergencia/crisis</strong>. Como la usuaria inició el chat, la ventana de 24 h ya está abierta para enviar Pasos 6 → 7 → 8 seguidos.</span>
+            </div>
+
+            <div class="fb-global-banner">
+              <div>
+                <h3>💬 Crear dinámica de Messenger Inbox</h3>
+                <p>Responde automáticamente con información, botones, Podcast y mensaje extra cuando alguien escriba una palabra clave específica en el chat de la Página.</p>
+              </div>
+              <button type="button" class="fb-btn primary" onclick="FB_DINAMICAS.abrirFormularioNueva('messenger')">+ Nueva palabra clave en Messenger</button>
+            </div>
+
+            <div id="fbMessengerList" class="fb-list"></div>
+          </div>
+
+          <!-- ─── VISTA 3: DINÁMICAS CONFIGURADAS ─── -->
+          <div id="fbVistaLista" class="fb-card fb-hidden">
+            <div id="fbStats" class="fb-stats"></div>
+
+            <div class="fb-toolbar">
+              <div class="fb-filter-group">
+                <button type="button" class="fb-pill-filter active" data-filtro="todas" onclick="FB_DINAMICAS.filtrar('todas', this)">Todas</button>
+                <button type="button" class="fb-pill-filter" data-filtro="activas" onclick="FB_DINAMICAS.filtrar('activas', this)">Activas</button>
+                <button type="button" class="fb-pill-filter" data-filtro="pausadas" onclick="FB_DINAMICAS.filtrar('pausadas', this)">Pausadas</button>
+              </div>
+              <div class="fb-filter-group">
+                <select id="fbListaOrigen" class="fb-select fb-select-inline" onchange="FB_DINAMICAS.renderLista()">
+                  <option value="todos">Todo (Posts, En Vivo y Messenger)</option>
+                  <option value="post">📘 Solo Publicaciones</option>
+                  <option value="live">🔴 Solo En Vivo (Live)</option>
+                  <option value="messenger">💬 Solo Messenger Inbox</option>
+                  <option value="PHOTO">🖼️ Solo Fotos</option>
+                  <option value="VIDEO">🎬 Solo Videos / Reels</option>
+                  <option value="ALBUM">🗂️ Solo Álbumes</option>
+                  <option value="STATUS">📝 Solo Texto / Enlace</option>
+                  <option value="GLOBAL">🌐 Solo Globales (* / *live)</option>
+                </select>
+                <input type="search" id="fbBusqueda" class="fb-input fb-search-inline"
+                  placeholder="Buscar dinámica o palabra..." oninput="FB_DINAMICAS.renderLista()">
+              </div>
+            </div>
+
+            <div id="fbLista" class="fb-list"></div>
+          </div>
+
+          <!-- ─── VISTA 4: EDITOR + SIMULADOR FACEBOOK/MESSENGER ─── -->
+          <div id="fbVistaEditor" class="fb-card fb-hidden">
+            <div class="fb-toolbar" style="margin-bottom: 18px;">
+              <div>
+                <h3 id="fbEditorTitulo" style="font-family:var(--font-display); font-weight:400; font-size:1.55rem; color:var(--fb-blue-dark);">Nueva dinámica de Facebook</h3>
+                <p id="fbEditorSub" style="font-size:0.83rem; color:var(--text-muted);">Configura las reglas y prueba el flujo en vivo en el simulador de la derecha.</p>
+              </div>
+              <button type="button" class="fb-btn ghost" onclick="FB_DINAMICAS.volverDesdeEditor()">← Volver</button>
+            </div>
+
+            <form id="fbForm" class="fb-editor-layout" onsubmit="FB_DINAMICAS.guardarFormulario(event)">
+              <input type="hidden" id="fbId">
+
+              <div>
+                <!-- Paso 1: Origen -->
+                <div class="fb-section">
+                  <div class="fb-section-head">
+                    <div class="fb-section-title"><span class="fb-step-num">1</span> <span id="fbPaso1Label">Publicación de Facebook</span></div>
+                    <button type="button" id="fbCambiarPostBtn" class="fb-btn secondary sm" onclick="FB_DINAMICAS.abrirSelectorPosts()">Cambiar publicación</button>
                   </div>
+                  <div id="fbPostSeleccionadoBox"></div>
+                </div>
+
+                <!-- Paso 2: Datos básicos y vigencia -->
+                <div class="fb-section">
+                  <div class="fb-section-head">
+                    <div class="fb-section-title"><span class="fb-step-num">2</span> Datos básicos y vigencia</div>
+                    <button type="button" class="fb-info-btn" onclick="FB_DINAMICAS.toggleInfo('fbInfoPaso2', this)">i</button>
+                  </div>
+                  <div id="fbInfoPaso2" class="fb-info-box fb-hidden">
+                    La fecha y hora de pausa usan horario de <strong>Ciudad de México (CDMX)</strong>. Si las dejas vacías, la dinámica permanecerá activa hasta que la pauses manualmente.
+                  </div>
+
                   <div class="fb-row-2">
                     <div class="fb-field">
-                      <label for="fbBtnInicial">Texto del botón principal (máx. 20)</label>
-                      <input type="text" id="fbBtnInicial" class="fb-input" maxlength="20" value="Quiero la info 💙" oninput="FB_DINAMICAS.actualizarPreview()">
+                      <label for="fbNombre">Nombre interno de la dinámica *</label>
+                      <input type="text" id="fbNombre" class="fb-input" placeholder="Ej. Convocatoria Taller Mayo FB" required oninput="FB_DINAMICAS.actualizarPreview()">
                     </div>
                     <div class="fb-field">
                       <label class="fb-switch-wrap" style="padding: 9px 0;">
                         <span class="fb-switch">
-                          <input type="checkbox" id="fbInvitarSeguir" onchange="FB_DINAMICAS.actualizarPreview()">
+                          <input type="checkbox" id="fbActiva" checked onchange="FB_DINAMICAS.actualizarPreview()">
                           <span class="fb-slider"></span>
                         </span>
-                        <span>Incluir botón cordial "Ver página 💙"</span>
+                        <span>Dinámica activa</span>
                       </label>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              <!-- Paso 6: Mensaje principal -->
-              <div class="fb-section">
-                <div class="fb-section-head">
-                  <div class="fb-section-title"><span class="fb-step-num">6</span> Mensaje principal con enlaces (Messenger) *</div>
-                </div>
-                <div class="fb-field">
-                  <label for="fbMsgEntrega">Texto del mensaje principal *</label>
-                  <textarea id="fbMsgEntrega" class="fb-textarea" maxlength="2000" required oninput="FB_DINAMICAS.actualizarPreview()"
-                    placeholder="Aquí tienes la información y el enlace de registro 💜"></textarea>
-                  <div class="fb-help">Messenger admite hasta 2,000 caracteres en texto (o 640 si va dentro de una tarjeta con botones).</div>
-                </div>
-                <div class="fb-field">
-                  <label>Botones con enlace (opcional)</label>
-                  <div id="fbEnlacesList"></div>
-                  <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.agregarEnlace('', '', true, 'fbEnlacesList')">+ Agregar botón de enlace</button>
-                </div>
-              </div>
-
-              <!-- Paso 7: Podcast -->
-              <div class="fb-section">
-                <div class="fb-section-head">
-                  <div class="fb-section-title"><span class="fb-step-num">7</span> Mensaje de Podcast — Desobedientes Inc. (opcional)</div>
-                  <label class="fb-switch-wrap">
-                    <span class="fb-switch">
-                      <input type="checkbox" id="fbPodcastActivo" onchange="FB_DINAMICAS.togglePodcast()">
-                      <span class="fb-slider"></span>
-                    </span>
-                    <span>Activar</span>
-                  </label>
-                </div>
-                <div id="fbPodcastAvisoDirecto" class="fb-info-strip warn fb-hidden" style="margin-bottom:10px;">
-                  ⚠️ En modo <strong>Entrega directa</strong>, Facebook solo permite enviar 1 Private Reply por comentario. Activa <strong>Mensaje puente con botón</strong> en el Paso 5 para que también se envíe el Paso 7 (Podcast).
-                </div>
-                <div id="fbPodcastFields" class="fb-hidden">
-                  <div class="fb-field">
-                    <label for="fbMsgPodcast">Mensaje del podcast</label>
-                    <textarea id="fbMsgPodcast" class="fb-textarea" maxlength="1000" oninput="FB_DINAMICAS.actualizarPreview()"></textarea>
-                  </div>
-                  <div class="fb-field">
-                    <label>Enlaces del podcast (máx. 3 botones)</label>
-                    <div id="fbEnlacesPodcastList"></div>
-                    <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.agregarEnlace('', '', true, 'fbEnlacesPodcastList')">+ Agregar botón</button>
+                  <div class="fb-row-2" style="margin-top: 8px;">
+                    <div class="fb-field">
+                      <label for="fbExpira">Pausar automáticamente el (opcional)</label>
+                      <input type="date" id="fbExpira" class="fb-input" onchange="FB_DINAMICAS.alCambiarFechaExpira()">
+                    </div>
+                    <div class="fb-field">
+                      <label for="fbExpiraHora">Hora de pausa (CDMX, opcional)</label>
+                      <input type="time" id="fbExpiraHora" class="fb-input" onchange="FB_DINAMICAS.actualizarPreview()">
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Paso 8: Mensaje extra libre -->
-              <div class="fb-section">
-                <div class="fb-section-head">
-                  <div class="fb-section-title"><span class="fb-step-num">8</span> Mensaje extra libre (opcional)</div>
+                <!-- Paso 3: Palabras clave -->
+                <div class="fb-section">
+                  <div class="fb-section-head">
+                    <div class="fb-section-title"><span class="fb-step-num">3</span> <span id="fbPaso3Label">Palabras clave en comentarios</span></div>
+                  </div>
+                  <div class="fb-row-2">
+                    <div class="fb-field">
+                      <label for="fbModo">Modo de coincidencia</label>
+                      <select id="fbModo" class="fb-select" onchange="FB_DINAMICAS.alCambiarModo()">
+                        <option value="contiene">Contiene alguna palabra clave</option>
+                        <option value="exacta">Coincidencia exacta</option>
+                        <option value="cualquiera" id="fbOptCualquiera">Cualquier comentario en esta publicación</option>
+                      </select>
+                    </div>
+                    <div class="fb-field" id="fbPalabrasWrap">
+                      <label for="fbPalabras">Palabras clave (separadas por coma) *</label>
+                      <input type="text" id="fbPalabras" class="fb-input" placeholder="Ej. taller, info, quiero" oninput="FB_DINAMICAS.actualizarChipsPalabras()">
+                    </div>
+                  </div>
+                  <div id="fbPalabrasChips" class="fb-chips" style="margin-top: 8px;"></div>
                 </div>
-                <div id="fbExtraAvisoDirecto" class="fb-info-strip warn fb-hidden" style="margin-bottom:10px;">
-                  ⚠️ Requiere <strong>Mensaje puente con botón</strong> (Paso 5) para abrir la ventana de 24 h de Messenger.
-                </div>
-                <div class="fb-field">
-                  <label for="fbMsgExtra">Texto adicional (si queda vacío, no se envía nada)</label>
-                  <textarea id="fbMsgExtra" class="fb-textarea" maxlength="1000" oninput="FB_DINAMICAS.actualizarPreview()"
-                    placeholder="Ej. Si tienes alguna duda sobre nuestros servicios, escribe *menú* para hablar con Gavi 💙"></textarea>
-                </div>
-                <div class="fb-field">
-                  <label>Botones extra (opcional, máx. 3)</label>
-                  <div id="fbEnlacesExtraList"></div>
-                  <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.agregarEnlace('', '', true, 'fbEnlacesExtraList')">+ Agregar botón extra</button>
-                </div>
-              </div>
 
-              <div class="fb-editor-footer">
-                <button type="button" class="fb-btn ghost" onclick="FB_DINAMICAS.volverDesdeEditor()">Cancelar</button>
-                <button type="submit" class="fb-btn primary">Guardar dinámica (demo)</button>
-              </div>
-            </div>
+                <!-- Paso 4: Respuesta pública al comentario (solo publicaciones/Live) -->
+                <div class="fb-section" id="fbSecPaso4">
+                  <div class="fb-section-head">
+                    <div class="fb-section-title"><span class="fb-step-num">4</span> Respuesta pública al comentario</div>
+                    <button type="button" class="fb-info-btn" onclick="FB_DINAMICAS.toggleInfo('fbInfoPaso4', this)">i</button>
+                  </div>
+                  <div id="fbInfoPaso4" class="fb-info-box fb-hidden">
+                    La Página responde el comentario eligiendo una variante al azar (anti-spam) y puedes apagar esta opción si prefieres solo enviar el mensaje privado por Messenger (muy útil en transmisiones En Vivo). Se ignoran automáticamente comentarios de la propia Página y respuestas anidadas.
+                  </div>
 
-            <!-- ─── COLUMNA DERECHA: SIMULADOR INTERACTIVO ─── -->
-            <div class="fb-preview-col">
-              <div class="fb-phone">
-                <div class="fb-phone-screen">
-                  <div class="fb-phone-head">
-                    <div class="fb-phone-brand">
-                      <span class="fb-avatar">CG</span>
-                      <div>
-                        <div style="line-height:1.1;">Casa Gaviota A.C.</div>
-                        <div style="font-size:0.66rem; color:#65676B; font-weight:500;" id="fbSimHeaderSub">Vista previa Facebook</div>
+                  <div class="fb-field" style="margin-bottom:14px;">
+                    <label class="fb-switch-wrap">
+                      <span class="fb-switch">
+                        <input type="checkbox" id="fbResponderPublico" checked onchange="FB_DINAMICAS.toggleRespuestasPublicas()">
+                        <span class="fb-slider"></span>
+                      </span>
+                      <span>💬 Responder públicamente al comentario</span>
+                    </label>
+                  </div>
+
+                  <div id="fbRespuestasWrap">
+                    <div id="fbRespuestasList"></div>
+                    <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.agregarRespuesta()">+ Agregar variante de respuesta</button>
+                    <div class="fb-help">Se elegirá una variante al azar en cada comentario para evitar que parezca spam.</div>
+                  </div>
+                </div>
+
+                <!-- Paso 5: Modo de entrega en Messenger -->
+                <div class="fb-section" id="fbSecPaso5">
+                  <div class="fb-section-head">
+                    <div class="fb-section-title"><span class="fb-step-num">5</span> Modo de envío por Messenger</div>
+                    <button type="button" class="fb-info-btn" onclick="FB_DINAMICAS.toggleInfo('fbInfoPaso5', this)">i</button>
+                  </div>
+                  <div id="fbInfoPaso5" class="fb-info-box fb-hidden">
+                    En Facebook, Meta <strong>no permite verificar por API</strong> si una persona dio "Me gusta" o sigue la Página.
+                    <br>• <strong>Entrega directa:</strong> manda 1 único Private Reply con el Paso 6 (máx. 3 botones).
+                    <br>• <strong>Mensaje puente con botón:</strong> manda primero un saludo con botón interactivo; al tocarlo se abre la <strong>ventana de 24 h de Messenger</strong> y salen secuencialmente <strong>Paso 6 → Paso 7 (Podcast) → Paso 8 (Extra)</strong>.
+                  </div>
+
+                  <div class="fb-mode-cards">
+                    <button type="button" class="fb-mode-card" id="fbModeDirecto" onclick="FB_DINAMICAS.seleccionarModoEntrega('directo')">
+                      <strong>⚡ Entrega directa (1 mensaje)</strong>
+                      <span>Envía directo el Paso 6 en 1 Private Reply. Ideal para entregar un enlace rápido sin clics extra.</span>
+                    </button>
+                    <button type="button" class="fb-mode-card active" id="fbModePuente" onclick="FB_DINAMICAS.seleccionarModoEntrega('puente')">
+                      <strong>💬 Mensaje puente con botón</strong>
+                      <span>Abre ventana de 24 h al tocar el botón y permite enviar Pasos 6 → 7 (Podcast) → 8 (Extra).</span>
+                    </button>
+                  </div>
+
+                  <div id="fbPuenteFields" class="fb-subbox">
+                    <div class="fb-field">
+                      <label for="fbMsgInicial">Mensaje inicial en Messenger (Private Reply)</label>
+                      <textarea id="fbMsgInicial" class="fb-textarea" maxlength="640" oninput="FB_DINAMICAS.actualizarPreview()"
+                        placeholder="¡Hola! 💙 Gracias por comentar en Casa Gaviota. Toca el botón de abajo para enviarte la información:"></textarea>
+                    </div>
+                    <div class="fb-row-2">
+                      <div class="fb-field">
+                        <label for="fbBtnInicial">Texto del botón principal (máx. 20)</label>
+                        <input type="text" id="fbBtnInicial" class="fb-input" maxlength="20" value="Quiero la info 💙" oninput="FB_DINAMICAS.actualizarPreview()">
+                      </div>
+                      <div class="fb-field">
+                        <label class="fb-switch-wrap" style="padding: 9px 0;">
+                          <span class="fb-switch">
+                            <input type="checkbox" id="fbInvitarSeguir" onchange="FB_DINAMICAS.actualizarPreview()">
+                            <span class="fb-slider"></span>
+                          </span>
+                          <span>Incluir botón cordial "Ver página 💙"</span>
+                        </label>
                       </div>
                     </div>
-                    <span style="font-size:0.68rem; font-weight:700; color:var(--fb-blue);">Simulador</span>
                   </div>
+                </div>
 
-                  <div class="fb-prev-tabs">
-                    <button type="button" class="fb-prev-tab active" id="fbPrevTabCmt" onclick="FB_DINAMICAS.cambiarTabPreview('comentario')">📘 Comentario FB</button>
-                    <button type="button" class="fb-prev-tab" id="fbPrevTabDm" onclick="FB_DINAMICAS.cambiarTabPreview('messenger')">💬 Messenger</button>
+                <!-- Paso 6: Mensaje principal (máximo 3 botones) -->
+                <div class="fb-section">
+                  <div class="fb-section-head">
+                    <div class="fb-section-title"><span class="fb-step-num">6</span> Mensaje principal con enlaces (Messenger) *</div>
                   </div>
+                  <div class="fb-field">
+                    <label for="fbMsgEntrega">Texto del mensaje principal *</label>
+                    <textarea id="fbMsgEntrega" class="fb-textarea" maxlength="2000" required oninput="FB_DINAMICAS.actualizarPreview()"
+                      placeholder="Aquí tienes la información y el enlace de registro 💜"></textarea>
+                    <div class="fb-help">Messenger admite hasta 640 caracteres si lleva botones (o hasta 2,000 si va sin botones).</div>
+                  </div>
+                  <div class="fb-field">
+                    <label>Botones con enlace (opcional, máx. 3 botones)</label>
+                    <div id="fbEnlacesList"></div>
+                    <button type="button" id="fbAddBtnPrincipal" class="fb-btn ghost sm" onclick="FB_DINAMICAS.agregarEnlace('', '', true, 'fbEnlacesList')">+ Agregar botón de enlace</button>
+                    <div id="fbLimitMsgPrincipal" class="fb-help fb-hidden">Límite alcanzado: máximo 3 botones permitidos por Meta en esta tarjeta.</div>
+                  </div>
+                </div>
 
-                  <div class="fb-phone-body">
-                    <!-- Tab Comentario -->
-                    <div id="fbPrevComentario">
-                      <div class="fb-sim-post">
-                        <div class="fb-sim-post-head">
-                          <span class="fb-avatar" style="width:24px;height:24px;font-size:0.64rem;">CG</span>
-                          <div>
-                            <strong style="display:block;">Casa Gaviota A.C.</strong>
-                            <span style="color:#65676B; font-size:0.66rem;" id="fbSimPostMeta">Publicación · Hace 2 h</span>
-                          </div>
-                        </div>
-                        <div class="fb-sim-post-media" id="fbSimPostMedia"></div>
-                        <div class="fb-sim-post-cap" id="fbSimPostCap"></div>
-                        <div class="fb-sim-cmt-box">
-                          <div class="fb-sim-cmt-row">
-                            <input type="text" id="fbSimInput" value="Quiero info porfa!" oninput="FB_DINAMICAS.actualizarPreview()" placeholder="Simula un comentario...">
-                          </div>
-                          <div id="fbSimCmtResult"></div>
-                        </div>
-                      </div>
+                <!-- Paso 7: Podcast (máximo 3 botones) -->
+                <div class="fb-section">
+                  <div class="fb-section-head">
+                    <div class="fb-section-title"><span class="fb-step-num">7</span> Mensaje de Podcast — Desobedientes Inc. (opcional)</div>
+                    <label class="fb-switch-wrap">
+                      <span class="fb-switch">
+                        <input type="checkbox" id="fbPodcastActivo" onchange="FB_DINAMICAS.togglePodcast()">
+                        <span class="fb-slider"></span>
+                      </span>
+                      <span>Activar</span>
+                    </label>
+                  </div>
+                  <div id="fbPodcastAvisoDirecto" class="fb-info-strip warn fb-hidden" style="margin-bottom:10px;">
+                    ⚠️ En modo <strong>Entrega directa</strong>, Facebook solo permite enviar 1 Private Reply por comentario (se omitirá el Paso 7). Activa <strong>Mensaje puente con botón</strong> en el Paso 5 para enviarlo.
+                  </div>
+                  <div id="fbPodcastFields" class="fb-hidden">
+                    <div class="fb-field">
+                      <label for="fbMsgPodcast">Mensaje del podcast</label>
+                      <textarea id="fbMsgPodcast" class="fb-textarea" maxlength="1000" oninput="FB_DINAMICAS.actualizarPreview()"></textarea>
                     </div>
-
-                    <!-- Tab Messenger -->
-                    <div id="fbPrevMessenger" class="fb-hidden">
-                      <div id="fbSimMsgStream" class="fb-msg-stream"></div>
+                    <div class="fb-field">
+                      <label>Enlaces del podcast (máx. 3 botones)</label>
+                      <div id="fbEnlacesPodcastList"></div>
+                      <button type="button" id="fbAddBtnPodcast" class="fb-btn ghost sm" onclick="FB_DINAMICAS.agregarEnlace('', '', true, 'fbEnlacesPodcastList')">+ Agregar botón</button>
+                      <div id="fbLimitMsgPodcast" class="fb-help fb-hidden">Límite alcanzado: máximo 3 botones en esta tarjeta.</div>
                     </div>
                   </div>
                 </div>
+
+                <!-- Paso 8: Mensaje extra libre (máximo 3 botones) -->
+                <div class="fb-section">
+                  <div class="fb-section-head">
+                    <div class="fb-section-title"><span class="fb-step-num">8</span> Mensaje extra libre (opcional)</div>
+                  </div>
+                  <div id="fbExtraAvisoDirecto" class="fb-info-strip warn fb-hidden" style="margin-bottom:10px;">
+                    ⚠️ En modo <strong>Entrega directa</strong> este mensaje se guarda pero no se envía (requiere <strong>Mensaje puente con botón</strong> en el Paso 5 para abrir la ventana de 24 h).
+                  </div>
+                  <div class="fb-field">
+                    <label for="fbMsgExtra">Texto adicional (si queda vacío, no se envía nada)</label>
+                    <textarea id="fbMsgExtra" class="fb-textarea" maxlength="1000" oninput="FB_DINAMICAS.actualizarPreview()"
+                      placeholder="Ej. Si tienes alguna duda sobre nuestros servicios, escribe *menú* para hablar con Gavi 💙"></textarea>
+                  </div>
+                  <div class="fb-field">
+                    <label>Botones extra (opcional, máx. 3 botones)</label>
+                    <div id="fbEnlacesExtraList"></div>
+                    <button type="button" id="fbAddBtnExtra" class="fb-btn ghost sm" onclick="FB_DINAMICAS.agregarEnlace('', '', true, 'fbEnlacesExtraList')">+ Agregar botón extra</button>
+                    <div id="fbLimitMsgExtra" class="fb-help fb-hidden">Límite alcanzado: máximo 3 botones en esta tarjeta.</div>
+                  </div>
+                </div>
+
+                <div class="fb-editor-footer">
+                  <button type="button" class="fb-btn ghost" onclick="FB_DINAMICAS.volverDesdeEditor()">Cancelar</button>
+                  <button type="submit" id="fbGuardarBtn" class="fb-btn primary">Guardar dinámica</button>
+                </div>
               </div>
-              <p style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:8px;">
-                Prueba escribir un comentario y tocar los botones dentro del simulador de Messenger.
-              </p>
-            </div>
-          </form>
+
+              <!-- ─── COLUMNA DERECHA: SIMULADOR INTERACTIVO ─── -->
+              <div class="fb-preview-col">
+                <div class="fb-phone">
+                  <div class="fb-phone-screen">
+                    <div class="fb-phone-head">
+                      <div class="fb-phone-brand">
+                        <span class="fb-avatar">CG</span>
+                        <div>
+                          <div style="line-height:1.1;" id="fbSimPageName">Casa Gaviota A.C.</div>
+                          <div style="font-size:0.66rem; color:#65676B; font-weight:500;" id="fbSimHeaderSub">Publicación de Facebook</div>
+                        </div>
+                      </div>
+                      <span style="font-size:0.68rem; font-weight:700; color:var(--fb-blue);">Simulador</span>
+                    </div>
+
+                    <div class="fb-prev-tabs">
+                      <button type="button" class="fb-prev-tab active" id="fbPrevTabCmt" onclick="FB_DINAMICAS.cambiarTabPreview('comentario')">📘 Comentario FB</button>
+                      <button type="button" class="fb-prev-tab" id="fbPrevTabDm" onclick="FB_DINAMICAS.cambiarTabPreview('messenger')">💬 Messenger</button>
+                    </div>
+
+                    <div class="fb-phone-body">
+                      <div id="fbPrevComentario">
+                        <div class="fb-sim-post">
+                          <div class="fb-sim-post-head">
+                            <span class="fb-avatar" style="width:24px;height:24px;font-size:0.64rem;">CG</span>
+                            <div>
+                              <strong style="display:block;" id="fbSimPostAuthor">Casa Gaviota A.C.</strong>
+                              <span style="color:#65676B; font-size:0.66rem;" id="fbSimPostMeta">Publicación · Hace 2 h</span>
+                            </div>
+                          </div>
+                          <div class="fb-sim-post-media" id="fbSimPostMedia"></div>
+                          <div class="fb-sim-post-cap" id="fbSimPostCap"></div>
+                          <div class="fb-sim-cmt-box">
+                            <div class="fb-sim-cmt-row">
+                              <input type="text" id="fbSimInput" value="Quiero info porfa!" oninput="FB_DINAMICAS.actualizarPreview()" placeholder="Simula un comentario...">
+                            </div>
+                            <div id="fbSimCmtResult"></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div id="fbPrevMessenger" class="fb-hidden">
+                        <div id="fbSimMsgStream" class="fb-msg-stream"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:8px;">
+                  Prueba escribir un comentario y tocar los botones dentro del simulador de Messenger.
+                </p>
+              </div>
+            </form>
+          </div>
         </div>
 
         <!-- Modal selector de publicaciones -->
@@ -2043,9 +2146,12 @@
             <div class="fb-modal-head">
               <div>
                 <h3>Elegir publicación de Facebook</h3>
-                <p style="font-size:0.8rem; color:var(--text-muted);">Publicaciones demo de la Página Casa Gaviota A.C. + opción Global.</p>
+                <p id="fbModalSub" style="font-size:0.8rem; color:var(--text-muted);">Publicaciones de la Página + opción Global.</p>
               </div>
-              <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.cerrarSelectorPosts()">✕ Cerrar</button>
+              <div style="display:flex; gap:8px;">
+                <button type="button" id="fbRefreshModalBtn" class="fb-btn ghost sm" onclick="FB_DINAMICAS.refrescarPostsDesdeModal()">↻ Actualizar</button>
+                <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.cerrarSelectorPosts()">✕ Cerrar</button>
+              </div>
             </div>
             <div class="fb-modal-body">
               <div id="fbModalGrid" class="fb-modal-grid"></div>
@@ -2065,7 +2171,9 @@
        Namespace aislado: window.FB_DINAMICAS
        ═══════════════════════════════════════════════════════════════════════ */
     window.FB_DINAMICAS = (() => {
-      const STORAGE_KEY = 'gaviota_fb_dinamicas_mockup_v2';
+      const SS_KEY = 'gaviota_panel_sesion';
+      const STORAGE_KEY = 'gaviota_fb_dinamicas_demo_v2';
+      const MAX_BOTONES = 3;
       const DEFAULT_PODCAST_MSG = '🎙️ Antes de irte, te invitamos a escuchar nuestro podcast «Desobedientes Inc.» — episodios sobre bienestar, igualdad y herramientas para la vida cotidiana 💜';
       const DEFAULT_PODCAST_LINKS = [
         { texto: 'Ver en YouTube ▶️', url: 'https://youtube.com/playlist?list=PLPZyuze6psTuqMaDnYxC8wy9lgK2Vv1-M&si=IlPjBRXvBtDH0Z9J' },
@@ -2079,20 +2187,22 @@
           etiquetaTipo: '🖼️ Foto',
           tituloCorto: 'Convocatoria Taller Empoderamiento',
           caption: '💜 ¡Abrimos lugares para nuestro nuevo taller gratuito de empoderamiento económico! Comenta "TALLER" y te mandamos el enlace de registro por Messenger.',
-          fecha: 'Hoy · 10:15',
-          comentarios: 42,
-          reacciones: 128,
+          imagenUrl: '',
+          fecha: 'Hoy',
+          permalink: '',
+          subMediaIds: [],
           gradient: 'linear-gradient(135deg, #d63381 0%, #8f1d58 100%)',
         },
         {
           id: 'fb_post_102',
           mediaType: 'VIDEO',
-          etiquetaTipo: '🎬 Reel / Video',
+          etiquetaTipo: '🎬 Video / Reel',
           tituloCorto: 'Reel: 5 herramientas Stand Up',
-          caption: '🎬 ¿Sabes cómo actuar de forma segura ante una situación de acoso callejero? Comenta "STANDUP" y te enviamos la guía y cómo pedir el taller gratuito.',
-          fecha: 'Ayer · 18:30',
-          comentarios: 31,
-          reacciones: 215,
+          caption: '🎬 ¿Sabes cómo actuar de forma segura ante una situación de acoso callejero? Comenta "STANDUP" y te enviamos la guía.',
+          imagenUrl: '',
+          fecha: 'Ayer',
+          permalink: '',
+          subMediaIds: [],
           gradient: 'linear-gradient(135deg, #1877F2 0%, #0F4791 100%)',
         },
         {
@@ -2100,10 +2210,11 @@
           mediaType: 'LIVE',
           etiquetaTipo: '🔴 En vivo (Live)',
           tituloCorto: 'Live: Círculo de Reflexión abierto',
-          caption: '🔴 ¡Estamos en vivo! Si quieres recibir la guía gratuita que mencionamos durante la transmisión, comenta "GUIA" aquí abajo.',
+          caption: '🔴 ¡Estamos en vivo! Comenta "GUIA" para recibir el material gratuito por Messenger.',
+          imagenUrl: '',
           fecha: 'Hace 2 días',
-          comentarios: 87,
-          reacciones: 194,
+          permalink: '',
+          subMediaIds: [],
           gradient: 'linear-gradient(135deg, #E53935 0%, #9A1B32 100%)',
         },
         {
@@ -2111,129 +2222,60 @@
           mediaType: 'ALBUM',
           etiquetaTipo: '🗂️ Álbum',
           tituloCorto: 'Galería: Servicios para empresas 2026',
-          caption: '✨ Conoce nuestras rutas temáticas de bienestar emocional e igualdad para equipos de trabajo. Comenta "EMPRESAS" para recibir el catálogo.',
+          caption: '✨ Conoce nuestras rutas temáticas de bienestar emocional e igualdad. Comenta "EMPRESAS" para recibir el catálogo.',
+          imagenUrl: '',
           fecha: 'Hace 4 días',
-          comentarios: 14,
-          reacciones: 76,
+          permalink: '',
+          subMediaIds: [],
           gradient: 'linear-gradient(135deg, #16aab4 0%, #0d6e75 100%)',
-        },
-        {
-          id: 'fb_post_105',
-          mediaType: 'STATUS',
-          etiquetaTipo: '📝 Texto / Enlace',
-          tituloCorto: 'Nuevo episodio Desobedientes Inc.',
-          caption: '🎙️ ¡Ya salió episodio nuevo de Desobedientes Inc.! Comenta "PODCAST" y te pasamos directo los enlaces de Spotify y YouTube.',
-          fecha: 'Hace 6 días',
-          comentarios: 19,
-          reacciones: 92,
-          gradient: 'linear-gradient(135deg, #6B2D5C 0%, #3A2430 100%)',
         },
       ];
 
-      const DINAMICAS_INICIALES = [
+      const DINAMICAS_DEMO = [
         {
-          id: 'fb_dyn_1',
+          id: 'fb_demo_1',
           tipoOrigen: 'post',
           mediaId: 'fb_post_101',
-          nombre: 'Taller Empoderamiento (Post Foto)',
+          nombre: 'Ejemplo — Taller Empoderamiento',
           activa: true,
           expiraEn: '',
           expiraHora: '',
           modoCoincidencia: 'contiene',
-          palabrasClave: ['taller', 'info', 'quiero'],
+          palabrasClave: ['taller', 'info'],
           responderPublico: true,
-          respuestasComentario: [
-            '¡Listo! 💙 Te enviamos la información por Messenger.',
-            '¡Gracias por tu interés! 💜 Revisa tus mensajes en Messenger.',
-          ],
+          respuestasComentario: ['¡Listo! 💙 Te enviamos la información por Messenger.'],
           modoEntrega: 'puente',
-          mensajeInicialDM: '¡Hola! 💙 Gracias por comentar en Casa Gaviota. Toca el botón de abajo para enviarte el enlace de registro:',
+          mensajeInicialDM: '¡Hola! 💙 Gracias por comentar en Casa Gaviota. Toca el botón de abajo para enviarte el enlace:',
           textoBotonInicial: 'Quiero la info 💙',
           invitarSeguir: true,
-          mensajeEntrega: '¡Aquí tienes toda la información del taller gratuito de empoderamiento económico! 💜 Llena el registro aquí:',
+          mensajeEntrega: '¡Aquí tienes toda la información del taller! 💜',
           enlaces: [{ texto: 'Registrarme ahora', url: 'https://casagaviota.tfaforms.net/33' }],
-          podcastActivo: true,
-          mensajePodcast: DEFAULT_PODCAST_MSG,
-          enlacesPodcast: DEFAULT_PODCAST_LINKS,
-          mensajeExtra: 'Si necesitas atención personalizada, escribe *menú* y Gavi te acompaña 💙',
-          enlacesExtra: [],
-          stats: { activaciones: 28, entregas: 24 },
-        },
-        {
-          id: 'fb_dyn_2',
-          tipoOrigen: 'live',
-          mediaId: '*live',
-          nombre: 'Guía gratuita en Facebook Live',
-          activa: true,
-          expiraEn: '',
-          expiraHora: '',
-          modoCoincidencia: 'contiene',
-          palabrasClave: ['guia', 'live'],
-          responderPublico: false,
-          respuestasComentario: ['¡Enviada por Messenger! 💜 Gracias por acompañarnos en el Live.'],
-          modoEntrega: 'puente',
-          mensajeInicialDM: '¡Hola! 🔴 Gracias por acompañarnos en el En Vivo de Casa Gaviota. Toca el botón para enviarte la guía gratuita:',
-          textoBotonInicial: 'Quiero la guía 💙',
-          invitarSeguir: false,
-          mensajeEntrega: '¡Gracias por vernos en el Live! 💙 Aquí tienes el enlace directo a la guía gratuita:',
-          enlaces: [{ texto: 'Abrir guía 💙', url: 'https://www.casagaviota.org' }],
           podcastActivo: true,
           mensajePodcast: DEFAULT_PODCAST_MSG,
           enlacesPodcast: DEFAULT_PODCAST_LINKS,
           mensajeExtra: '',
           enlacesExtra: [],
-          stats: { activaciones: 53, entregas: 49 },
-        },
-        {
-          id: 'fb_dyn_3',
-          tipoOrigen: 'messenger',
-          mediaId: '*messenger',
-          nombre: 'Palabra clave PODCAST en Messenger',
-          activa: true,
-          expiraEn: '',
-          expiraHora: '',
-          modoCoincidencia: 'contiene',
-          palabrasClave: ['podcast', 'desobedientes'],
-          responderPublico: false,
-          respuestasComentario: [],
-          modoEntrega: 'directo',
-          mensajeInicialDM: '',
-          textoBotonInicial: 'Quiero la info 💙',
-          invitarSeguir: false,
-          mensajeEntrega: '🎙️ ¡Qué gusto que quieras escuchar Desobedientes Inc.! Elige tu plataforma favorita:',
-          enlaces: DEFAULT_PODCAST_LINKS,
-          podcastActivo: false,
-          mensajePodcast: DEFAULT_PODCAST_MSG,
-          enlacesPodcast: DEFAULT_PODCAST_LINKS,
-          mensajeExtra: 'Si después deseas información sobre talleres o terapia, escribe *menú* para hablar con Gavi 💜',
-          enlacesExtra: [],
-          stats: { activaciones: 16, entregas: 16 },
+          stats: { activaciones: 0, entregas: 0 },
         },
       ];
 
-      // Adaptador listo para conectar luego con /api/admin/facebook/*
-      const DATA_ADAPTER = {
-        cargar() {
-          try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return structuredClone(DINAMICAS_INICIALES);
-            const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : structuredClone(DINAMICAS_INICIALES);
-          } catch {
-            return structuredClone(DINAMICAS_INICIALES);
-          }
-        },
-        guardarTodo(lista) {
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(lista)); } catch { /* noop */ }
-        },
-      };
+      // ─── Sesión compartida con admin.html e instagram-dinamicas.html ───
+      let sesion = null;
+      let modoEmergencia = false;
+      let modoDemo = false;
+      let tipoAlmacen = 'mongo';
+      let estadoConexion = 'loading'; // 'loading' | 'live' | 'error' | 'demo'
+      let errorConexion = '';
+      let paginaFB = { id: '', name: 'Casa Gaviota A.C.', link: 'https://www.facebook.com' };
+      let postsCuenta = [];
+      let nextCursor = '';
 
       let dinamicas = [];
       let vistaActual = 'posts';
       let vistaAnterior = 'posts';
       let filtroLista = 'todas';
-      let tipoOrigenActual = 'post'; // 'post' | 'messenger'
-      let postSeleccionadoId = POSTS_DEMO[0].id;
+      let tipoOrigenActual = 'post'; // 'post' | 'live' | 'messenger'
+      let postSeleccionadoId = '*';
       let modoEntregaActual = 'puente'; // 'directo' | 'puente'
       let simTab = 'comentario';
       let simPuenteAbierto = false;
@@ -2246,24 +2288,344 @@
         .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 
+      function cargarSesionGuardada() {
+        try {
+          const raw = sessionStorage.getItem(SS_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function guardarSesion(s) {
+        sesion = s;
+        try {
+          if (s) sessionStorage.setItem(SS_KEY, JSON.stringify(s));
+          else sessionStorage.removeItem(SS_KEY);
+        } catch { /* noop */ }
+      }
+
+      async function apiFetch(ruta, { method = 'GET', body } = {}) {
+        const headers = {};
+        if (sesion?.token) headers.Authorization = 'Bearer ' + sesion.token;
+        let payload;
+        if (body !== undefined) {
+          headers['Content-Type'] = 'application/json';
+          payload = JSON.stringify(body);
+        }
+        const res = await fetch(ruta, { method, headers, body: payload });
+        let data = {};
+        try { data = await res.json(); } catch { /* sin JSON */ }
+        if (res.status === 401 && data.codigo === 'SESION') {
+          guardarSesion(null);
+          mostrarVistaLogin('Tu sesión terminó. Vuelve a iniciar sesión.');
+          throw new Error(data.error || 'Sesión expirada');
+        }
+        return { ok: res.ok, status: res.status, data };
+      }
+
+      const DEMO_STORAGE = {
+        leer() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return structuredClone(DINAMICAS_DEMO);
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : structuredClone(DINAMICAS_DEMO);
+          } catch {
+            return structuredClone(DINAMICAS_DEMO);
+          }
+        },
+        escribir(lista) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(lista)); } catch { /* noop */ }
+        },
+      };
+
+      const DATA_ADAPTER = {
+        async listarPosts({ after = '', refresh = false } = {}) {
+          const qs = new URLSearchParams({ limit: '24' });
+          if (after) qs.set('after', after);
+          if (refresh) qs.set('refresh', '1');
+          return apiFetch(`/api/admin/facebook/posts?${qs.toString()}`);
+        },
+        async listarDinamicas() {
+          if (modoDemo) {
+            tipoAlmacen = 'demo';
+            return DEMO_STORAGE.leer();
+          }
+          const { ok, data } = await apiFetch('/api/admin/facebook/dinamicas');
+          if (!ok || !data.success) throw new Error(data.error || 'No se pudieron cargar las dinámicas.');
+          tipoAlmacen = data.almacen || 'mongo';
+          return Array.isArray(data.dinamicas) ? data.dinamicas : [];
+        },
+        async guardarDinamica(item) {
+          if (modoDemo) {
+            const lista = DEMO_STORAGE.leer();
+            const id = item.id || `fb_demo_${Date.now()}`;
+            const idx = lista.findIndex((x) => x.id === id);
+            const nuevo = { ...item, id, stats: idx >= 0 ? (lista[idx].stats || { activaciones: 0, entregas: 0 }) : { activaciones: 0, entregas: 0 } };
+            if (idx >= 0) lista[idx] = nuevo;
+            else lista.unshift(nuevo);
+            DEMO_STORAGE.escribir(lista);
+            return nuevo;
+          }
+          const esEdicion = Boolean(item.id);
+          const ruta = esEdicion ? `/api/admin/facebook/dinamicas/${encodeURIComponent(item.id)}` : '/api/admin/facebook/dinamicas';
+          const { ok, data } = await apiFetch(ruta, { method: esEdicion ? 'PUT' : 'POST', body: item });
+          if (!ok || !data.success) throw new Error(data.error || 'No se pudo guardar la dinámica.');
+          return data.dinamica;
+        },
+        async cambiarEstado(id, activa) {
+          if (modoDemo) {
+            const lista = DEMO_STORAGE.leer();
+            const d = lista.find((x) => x.id === id);
+            if (d) d.activa = activa;
+            DEMO_STORAGE.escribir(lista);
+            return d;
+          }
+          const { ok, data } = await apiFetch(`/api/admin/facebook/dinamicas/${encodeURIComponent(id)}/estado`, {
+            method: 'PATCH',
+            body: { activa },
+          });
+          if (!ok || !data.success) throw new Error(data.error || 'No se pudo cambiar el estado.');
+          return data.dinamica;
+        },
+        async eliminarDinamica(id) {
+          if (modoDemo) {
+            DEMO_STORAGE.escribir(DEMO_STORAGE.leer().filter((x) => x.id !== id));
+            return true;
+          }
+          const { ok, data } = await apiFetch(`/api/admin/facebook/dinamicas/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          if (!ok || !data.success) throw new Error(data.error || 'No se pudo eliminar la dinámica.');
+          return true;
+        },
+      };
+
       function mostrarAlerta(msg, ok = true) {
         const el = $('fbAlert');
         el.className = `fb-alert ${ok ? 'ok' : 'err'}`;
         el.innerHTML = `<span>${esc(msg)}</span><button type="button" class="fb-btn ghost sm" onclick="this.parentElement.classList.add('fb-hidden')">✕</button>`;
         el.classList.remove('fb-hidden');
         clearTimeout(mostrarAlerta._t);
-        mostrarAlerta._t = setTimeout(() => el.classList.add('fb-hidden'), 4500);
+        mostrarAlerta._t = setTimeout(() => el.classList.add('fb-hidden'), 4800);
       }
 
-      function obtenerPost(id, tipo = 'post') {
+      function estaExpiradaDin(d) {
+        if (!d?.expiraEn) return false;
+        const hora = d.expiraHora && /^([01]\d|2[0-3]):[0-5]\d$/.test(d.expiraHora) ? `${d.expiraHora}:59` : '23:59:59';
+        const limite = new Date(`${d.expiraEn}T${hora}-06:00`);
+        return !Number.isNaN(limite.getTime()) && Date.now() > limite.getTime();
+      }
+
+      function formatearExpira(d) {
+        if (!d?.expiraEn) return '';
+        return d.expiraHora ? `${d.expiraEn} ${d.expiraHora} CDMX` : `${d.expiraEn} 23:59 CDMX`;
+      }
+
+      function actualizarSidebarSesion() {
+        const chip = $('fbSidebarUser');
+        const btnSalir = $('fbNavCerrarSesion');
+        if (sesion?.usuario) {
+          chip.innerHTML = `<b>${esc(sesion.usuario.nombre || 'Administrador')}</b><span>${esc(sesion.usuario.correo || '')}</span>`;
+          chip.classList.remove('fb-hidden');
+          btnSalir.classList.remove('fb-hidden');
+        } else {
+          chip.classList.add('fb-hidden');
+          btnSalir.classList.add('fb-hidden');
+        }
+      }
+
+      function renderConnBar() {
+        const bar = $('fbConnBar');
+        const almTxt = tipoAlmacen === 'mongo' ? 'MongoDB Atlas' : (tipoAlmacen === 'archivo' ? 'Archivo local' : 'Navegador (Demo)');
+        if (estadoConexion === 'live') {
+          bar.className = 'fb-conn-bar live';
+          bar.innerHTML = `
+            <div>✅ <strong>Conectado en vivo:</strong> ${esc(paginaFB.name)} · ${postsCuenta.length} publicación(es) cargada(s) · Guardado en <strong>${esc(almTxt)}</strong></div>
+            <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.cargarPostsReales({ refresh: true })">↻ Actualizar FB</button>
+          `;
+        } else if (estadoConexion === 'demo') {
+          bar.className = 'fb-conn-bar';
+          bar.innerHTML = `
+            <div>🧪 <strong>Modo demostración:</strong> usando publicaciones de ejemplo y guardado local del navegador.</div>
+            ${location.protocol !== 'file:' ? `<button type="button" class="fb-btn secondary sm" onclick="FB_DINAMICAS.mostrarVistaLogin()">Conectar con servidor</button>` : ''}
+          `;
+        } else if (estadoConexion === 'error') {
+          bar.className = 'fb-conn-bar error';
+          bar.innerHTML = `
+            <div>⚠️ <strong>No se pudieron cargar publicaciones de Facebook:</strong> ${esc(errorConexion || 'Revisa MESSENGER_PAGE_ACCESS_TOKEN en Render.')} · Las dinámicas se guardan en <strong>${esc(almTxt)}</strong>.</div>
+            <button type="button" class="fb-btn ghost sm" onclick="FB_DINAMICAS.cargarPostsReales({ refresh: true })">↻ Reintentar</button>
+          `;
+        } else {
+          bar.className = 'fb-conn-bar';
+          bar.innerHTML = `<div>⏳ Conectando con tu Página de Facebook...</div>`;
+        }
+        $('fbSimPageName').textContent = paginaFB.name || 'Casa Gaviota A.C.';
+        $('fbSimPostAuthor').textContent = paginaFB.name || 'Casa Gaviota A.C.';
+      }
+
+      function mostrarVistaLogin(errMsg = '') {
+        $('fbAppWrap').classList.add('fb-hidden');
+        $('fbVistaLogin').classList.remove('fb-hidden');
+        const errBox = $('fbLoginErr');
+        if (errMsg) {
+          errBox.textContent = errMsg;
+          errBox.classList.remove('fb-hidden');
+        } else {
+          errBox.classList.add('fb-hidden');
+        }
+        actualizarSidebarSesion();
+      }
+
+      function toggleEmergencia() {
+        modoEmergencia = !modoEmergencia;
+        $('fbLoginCorreoWrap').classList.toggle('fb-hidden', modoEmergencia);
+        $('fbLoginPassLabel').textContent = modoEmergencia ? 'Contraseña de emergencia' : 'Contraseña';
+        $('fbToggleEmergenciaBtn').textContent = modoEmergencia ? 'Entrar con correo personal' : 'Acceso de emergencia';
+        $('fbLoginAyuda').textContent = modoEmergencia
+          ? 'Usa la contraseña ADMIN_PASSWORD / ADMIN_API_KEY configurada en el servidor.'
+          : 'Usa el mismo acceso del panel interno (correo y contraseña).';
+        $('fbLoginPass').focus();
+      }
+
+      async function iniciarSesion(e) {
+        e.preventDefault();
+        const btn = $('fbLoginBtn');
+        const errBox = $('fbLoginErr');
+        errBox.classList.add('fb-hidden');
+        btn.disabled = true;
+        btn.textContent = 'Verificando...';
+        try {
+          const body = modoEmergencia
+            ? { password: $('fbLoginPass').value, emergencia: true }
+            : { correo: $('fbLoginCorreo').value.trim(), password: $('fbLoginPass').value };
+          const res = await fetch('/api/admin/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) throw new Error(data.error || 'No se pudo iniciar sesión.');
+          guardarSesion({ token: data.token, usuario: data.usuario, debeCambiarPassword: data.debeCambiarPassword });
+          modoDemo = false;
+          await arrancarAppConectada();
+        } catch (err) {
+          errBox.textContent = err.message || 'No se pudo conectar con el servidor.';
+          errBox.classList.remove('fb-hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Entrar y cargar Facebook';
+        }
+      }
+
+      function cerrarSesion() {
+        guardarSesion(null);
+        modoDemo = false;
+        postsCuenta = [];
+        mostrarVistaLogin();
+      }
+
+      function entrarModoDemo() {
+        modoDemo = true;
+        estadoConexion = 'demo';
+        tipoAlmacen = 'demo';
+        paginaFB = { id: 'demo', name: 'Casa Gaviota A.C. (Demo)', link: 'https://www.facebook.com' };
+        postsCuenta = structuredClone(POSTS_DEMO);
+        nextCursor = '';
+        dinamicas = DEMO_STORAGE.leer();
+        $('fbVistaLogin').classList.add('fb-hidden');
+        $('fbAppWrap').classList.remove('fb-hidden');
+        actualizarSidebarSesion();
+        actualizarContadores();
+        renderConnBar();
+        cambiarVista('posts');
+      }
+
+      async function arrancarAppConectada() {
+        $('fbVistaLogin').classList.add('fb-hidden');
+        $('fbAppWrap').classList.remove('fb-hidden');
+        estadoConexion = 'loading';
+        actualizarSidebarSesion();
+        renderConnBar();
+        cambiarVista('posts');
+        await Promise.all([cargarDinamicasReales(), cargarPostsReales({ refresh: false })]);
+      }
+
+      async function cargarDinamicasReales() {
+        try {
+          dinamicas = await DATA_ADAPTER.listarDinamicas();
+          actualizarContadores();
+          renderConnBar();
+          renderFeed();
+          renderLive();
+          renderMessenger();
+          renderStats();
+          renderLista();
+        } catch (err) {
+          mostrarAlerta(err.message || 'No se pudieron cargar las dinámicas.', false);
+        }
+      }
+
+      async function cargarPostsReales({ refresh = false, append = false } = {}) {
+        if (modoDemo) {
+          mostrarAlerta('Estás en modo demostración con publicaciones de ejemplo.');
+          return;
+        }
+        const btn = $('fbBtnRefrescarFeed');
+        if (btn && !append) { btn.disabled = true; btn.textContent = 'Actualizando...'; }
+        try {
+          const { ok, data } = await DATA_ADAPTER.listarPosts({
+            after: append ? nextCursor : '',
+            refresh,
+          });
+          if (!ok || !data.success) {
+            estadoConexion = 'error';
+            errorConexion = data.error || 'Error consultando Facebook Graph API.';
+            renderConnBar();
+            renderFeed();
+            return;
+          }
+          estadoConexion = 'live';
+          errorConexion = '';
+          if (data.pagina) paginaFB = data.pagina;
+          const nuevos = Array.isArray(data.posts) ? data.posts : [];
+          postsCuenta = append ? [...postsCuenta, ...nuevos] : nuevos;
+          nextCursor = data.nextCursor || '';
+          $('fbCargarMasWrap').classList.toggle('fb-hidden', !nextCursor);
+          actualizarContadores();
+          renderConnBar();
+          renderFeed();
+          renderStats();
+          renderLista();
+        } catch (err) {
+          estadoConexion = 'error';
+          errorConexion = err.message || 'Error de red.';
+          renderConnBar();
+        } finally {
+          if (btn && !append) { btn.disabled = false; btn.textContent = '↻ Actualizar desde FB'; }
+        }
+      }
+
+      async function cargarMasPosts() {
+        if (!nextCursor) return;
+        const btn = $('fbCargarMasBtn');
+        btn.disabled = true;
+        btn.textContent = 'Cargando...';
+        await cargarPostsReales({ append: true });
+        btn.disabled = false;
+        btn.textContent = 'Cargar más publicaciones';
+      }
+
+      function obtenerPost(id, tipo = 'post', fallbackMeta = null) {
         if (tipo === 'live' && id === '*live') {
           return {
             id: '*live',
             mediaType: 'LIVE',
             etiquetaTipo: '🔴 En Vivo (Live)',
             tituloCorto: 'Próximo / Cualquier En Vivo de la Página',
-            caption: 'Se activa en tiempo real con los comentarios durante cualquier transmisión en vivo de Casa Gaviota.',
+            caption: 'Se activa en tiempo real con los comentarios durante cualquier transmisión en vivo.',
+            imagenUrl: '',
             fecha: 'En Vivo (*live)',
+            subMediaIds: [],
             gradient: 'linear-gradient(135deg, #E53935 0%, #9A1B32 100%)',
           };
         }
@@ -2274,7 +2636,9 @@
             etiquetaTipo: '💬 Messenger Inbox',
             tituloCorto: 'Palabra clave en Messenger',
             caption: 'Se activa cuando alguien escribe la palabra clave directamente en el chat de Messenger de la Página.',
+            imagenUrl: '',
             fecha: 'Chat directo',
+            subMediaIds: [],
             gradient: 'linear-gradient(135deg, #0084FF 0%, #6D28D9 100%)',
           };
         }
@@ -2284,12 +2648,39 @@
             mediaType: 'GLOBAL',
             etiquetaTipo: '🌐 Global',
             tituloCorto: 'Cualquier publicación de la Página',
-            caption: 'Aplica a todas las publicaciones, fotos, Reels y transmisiones en vivo de la Página.',
+            caption: 'Aplica a todas las publicaciones, álbumes, Reels y transmisiones en vivo de la Página.',
+            imagenUrl: '',
             fecha: 'Global (*)',
+            subMediaIds: [],
             gradient: 'linear-gradient(135deg, #1877F2 0%, #16aab4 100%)',
           };
         }
-        return POSTS_DEMO.find((p) => p.id === id) || POSTS_DEMO[0];
+        const encontrado = postsCuenta.find((p) => p.id === id);
+        if (encontrado) return encontrado;
+        if (fallbackMeta) {
+          return {
+            id,
+            mediaType: fallbackMeta.mediaType || 'POST',
+            etiquetaTipo: fallbackMeta.etiquetaTipo || '📘 Publicación',
+            tituloCorto: fallbackMeta.tituloCorto || `Publicación ${String(id).slice(-6)}`,
+            caption: fallbackMeta.caption || '',
+            imagenUrl: '',
+            fecha: fallbackMeta.fecha || '',
+            subMediaIds: fallbackMeta.subMediaIds || [],
+            gradient: fallbackMeta.gradient || 'linear-gradient(135deg, #1877F2 0%, #0F4791 100%)',
+          };
+        }
+        return {
+          id,
+          mediaType: 'POST',
+          etiquetaTipo: '📘 Publicación',
+          tituloCorto: `Publicación ${String(id).slice(-6)}`,
+          caption: 'Publicación vinculada por ID.',
+          imagenUrl: '',
+          fecha: '',
+          subMediaIds: [],
+          gradient: 'linear-gradient(135deg, #1877F2 0%, #0F4791 100%)',
+        };
       }
 
       function dinamicaDePost(postId) {
@@ -2297,7 +2688,7 @@
       }
 
       function actualizarContadores() {
-        $('fbCountPosts').textContent = POSTS_DEMO.length;
+        $('fbCountPosts').textContent = postsCuenta.length;
         $('fbCountLive').textContent = dinamicas.filter((d) => d.tipoOrigen === 'live').length;
         $('fbCountMessenger').textContent = dinamicas.filter((d) => d.tipoOrigen === 'messenger').length;
         $('fbCountLista').textContent = dinamicas.length;
@@ -2326,22 +2717,24 @@
       function renderFeed() {
         const tipo = $('fbFeedTipo').value;
         const q = norm($('fbFeedBusqueda').value);
-        const lista = POSTS_DEMO.filter((p) => {
+        const lista = postsCuenta.filter((p) => {
           if (tipo !== 'todos' && p.mediaType !== tipo) return false;
           if (!q) return true;
           return norm(`${p.tituloCorto} ${p.caption} ${p.etiquetaTipo}`).includes(q);
         });
 
         if (!lista.length) {
-          $('fbFeedGrid').innerHTML = `<div class="fb-empty" style="grid-column:1/-1;"><h3>No hay publicaciones con ese filtro</h3><p>Prueba eligiendo "Todos los tipos" o borrando el texto de búsqueda.</p></div>`;
+          $('fbFeedGrid').innerHTML = `<div class="fb-empty" style="grid-column:1/-1;"><h3>No hay publicaciones para mostrar</h3><p>${postsCuenta.length ? 'Prueba cambiando el filtro o el texto de búsqueda.' : 'Aún no se cargan publicaciones de tu Página. Puedes usar "Dinámica global (*)" o pulsar "Actualizar desde FB".'}</p></div>`;
           return;
         }
 
         $('fbFeedGrid').innerHTML = lista.map((p) => {
           const din = dinamicaDePost(p.id);
+          const img = p.imagenUrl ? `<img src="${esc(p.imagenUrl)}" alt="${esc(p.tituloCorto)}" loading="lazy" onerror="this.remove()">` : '';
           return `
             <article class="fb-feed-card ${din ? 'has-dyn' : ''}">
               <div class="fb-media-box" style="background:${p.gradient};">
+                ${img}
                 <span class="fb-media-type-pill">${esc(p.etiquetaTipo)}</span>
                 ${din ? `<span class="fb-media-status-pill ${din.activa ? '' : 'paused'}">${din.activa ? '● Activa' : 'Pausada'}</span>` : ''}
                 <div class="fb-media-title">${esc(p.tituloCorto)}</div>
@@ -2349,8 +2742,8 @@
               <div class="fb-feed-body">
                 <div class="fb-feed-cap">${esc(p.caption)}</div>
                 <div class="fb-feed-meta">
-                  <span>👍 ${p.reacciones} · 💬 ${p.comentarios}</span>
-                  <span>${esc(p.fecha)}</span>
+                  <span>${esc(p.fecha || 'Publicación FB')}</span>
+                  ${p.permalink ? `<a href="${esc(p.permalink)}" target="_blank" rel="noopener" style="color:var(--fb-blue); text-decoration:none; font-weight:700;">Ver en FB ↗</a>` : ''}
                 </div>
                 ${din
                   ? `<button type="button" class="fb-btn secondary sm" style="width:100%;" onclick="FB_DINAMICAS.abrirFormulario('${esc(din.id)}')">✏️ Editar dinámica</button>`
@@ -2363,14 +2756,19 @@
       }
 
       function renderItemDinamica(d) {
-        const post = obtenerPost(d.mediaId, d.tipoOrigen);
+        const post = obtenerPost(d.mediaId, d.tipoOrigen, d.mediaInfo);
         const esMsg = d.tipoOrigen === 'messenger';
         const esLive = d.tipoOrigen === 'live';
+        const expirada = estaExpiradaDin(d);
         const kws = d.modoCoincidencia === 'cualquiera'
           ? '<span class="fb-kw">Cualquier comentario</span>'
           : (d.palabrasClave || []).map((k) => `<span class="fb-kw"># ${esc(k)}</span>`).join('');
         const badges = [
-          d.activa ? '<span class="fb-badge on">● Activa</span>' : '<span class="fb-badge off">Pausada</span>',
+          !d.activa
+            ? '<span class="fb-badge off">Pausada</span>'
+            : expirada
+              ? '<span class="fb-badge expired">⏰ Expirada</span>'
+              : '<span class="fb-badge on">● Activa</span>',
           esMsg
             ? '<span class="fb-badge blue">💬 Messenger Inbox</span>'
             : esLive
@@ -2380,10 +2778,12 @@
           d.podcastActivo ? '<span class="fb-badge on">🎙️ +Podcast</span>' : '',
           (d.mensajeExtra || (d.enlacesExtra || []).length) ? '<span class="fb-badge pink">✨ +Extra</span>' : '',
         ].join('');
+        const img = post.imagenUrl ? `<img src="${esc(post.imagenUrl)}" alt="" loading="lazy" onerror="this.remove()">` : '';
 
         return `
-          <article class="fb-item ${d.activa ? '' : 'paused'}">
+          <article class="fb-item ${d.activa && !expirada ? '' : 'paused'}">
             <div class="fb-thumb" style="background:${post.gradient};">
+              ${img}
               <span class="ico">${esMsg ? '💬' : (esLive ? '🔴' : (d.mediaId === '*' ? '🌐' : '📘'))}</span>
               <span>${esMsg ? 'Inbox' : (esLive ? 'Live' : (d.mediaId === '*' ? 'Global' : post.mediaType))}</span>
             </div>
@@ -2398,7 +2798,7 @@
                 <span>⚡ <strong>${d.stats?.activaciones || 0}</strong> activaciones</span>
                 <span>📩 <strong>${d.stats?.entregas || 0}</strong> entregas</span>
                 <span>🔗 <strong>${(d.enlaces || []).length}</strong> enlace(s)</span>
-                ${d.expiraEn ? `<span>📅 Expira: <strong>${esc(d.expiraEn)} ${esc(d.expiraHora || '23:59')}</strong></span>` : ''}
+                ${d.expiraEn ? `<span>📅 Expira: <strong>${esc(formatearExpira(d))}</strong></span>` : ''}
               </div>
             </div>
             <div class="fb-item-right">
@@ -2433,25 +2833,25 @@
       }
 
       function renderStats() {
-        const activas = dinamicas.filter((d) => d.activa).length;
+        const activas = dinamicas.filter((d) => d.activa && !estaExpiradaDin(d)).length;
         const pausadas = dinamicas.length - activas;
-        const postsConDin = POSTS_DEMO.filter((p) => Boolean(dinamicaDePost(p.id))).length;
+        const postsConDin = postsCuenta.filter((p) => Boolean(dinamicaDePost(p.id))).length;
         const msgCount = dinamicas.filter((d) => d.tipoOrigen === 'messenger').length;
         $('fbStats').innerHTML = `
           <div class="fb-stat">
             <div class="fb-stat-lbl">Dinámicas activas</div>
             <div class="fb-stat-num blue">${activas}</div>
-            <div class="fb-stat-sub">En publicaciones y Messenger</div>
+            <div class="fb-stat-sub">En posts, Live y Messenger</div>
           </div>
           <div class="fb-stat">
-            <div class="fb-stat-lbl">Pausadas</div>
+            <div class="fb-stat-lbl">Pausadas / Expiradas</div>
             <div class="fb-stat-num">${pausadas}</div>
-            <div class="fb-stat-sub">Guardadas sin responder</div>
+            <div class="fb-stat-sub">Sin responder actualmente</div>
           </div>
           <div class="fb-stat">
             <div class="fb-stat-lbl">Posts con dinámica</div>
             <div class="fb-stat-num teal">${postsConDin}</div>
-            <div class="fb-stat-sub">De ${POSTS_DEMO.length} publicaciones demo</div>
+            <div class="fb-stat-sub">De ${postsCuenta.length} cargados</div>
           </div>
           <div class="fb-stat">
             <div class="fb-stat-lbl">Palabras Messenger</div>
@@ -2472,9 +2872,9 @@
         const q = norm($('fbBusqueda').value);
         const origen = $('fbListaOrigen').value;
         const filtradas = dinamicas.filter((d) => {
-          if (filtroLista === 'activas' && !d.activa) return false;
-          if (filtroLista === 'pausadas' && d.activa) return false;
-          const post = obtenerPost(d.mediaId, d.tipoOrigen);
+          if (filtroLista === 'activas' && (!d.activa || estaExpiradaDin(d))) return false;
+          if (filtroLista === 'pausadas' && (d.activa && !estaExpiradaDin(d))) return false;
+          const post = obtenerPost(d.mediaId, d.tipoOrigen, d.mediaInfo);
           if (origen === 'post' && d.tipoOrigen !== 'post') return false;
           if (origen === 'live' && d.tipoOrigen !== 'live' && post.mediaType !== 'LIVE') return false;
           if (origen === 'messenger' && d.tipoOrigen !== 'messenger') return false;
@@ -2500,11 +2900,8 @@
           ? '*messenger'
           : tipoOrigen === 'live'
             ? '*live'
-            : POSTS_DEMO[0].id;
-        abrirFormulario(null, false, {
-          tipoOrigen,
-          mediaId: defaultMedia,
-        });
+            : (postsCuenta[0]?.id || '*');
+        abrirFormulario(null, false, { tipoOrigen, mediaId: defaultMedia });
       }
 
       function abrirFormulario(id = null, duplicar = false, defaults = null) {
@@ -2515,7 +2912,7 @@
           ? '*messenger'
           : tipoOrigenActual === 'live'
             ? '*live'
-            : POSTS_DEMO[0].id;
+            : (postsCuenta[0]?.id || '*');
         postSeleccionadoId = d ? d.mediaId : (defaults?.mediaId || fallbackMedia);
         modoEntregaActual = d ? (d.modoEntrega || 'puente') : (tipoOrigenActual === 'messenger' ? 'directo' : 'puente');
 
@@ -2535,7 +2932,7 @@
         $('fbModo').value = d?.modoCoincidencia || 'contiene';
         $('fbPalabras').value = (d?.palabrasClave || ['info']).join(', ');
 
-        $('fbResponderPublico').checked = d ? d.responderPublico !== false : true;
+        $('fbResponderPublico').checked = d ? d.responderPublico !== false : (tipoOrigenActual !== 'live');
         $('fbRespuestasList').innerHTML = '';
         const resps = d?.respuestasComentario?.length
           ? d.respuestasComentario
@@ -2548,19 +2945,20 @@
 
         $('fbMsgEntrega').value = d?.mensajeEntrega || '¡Aquí tienes la información que solicitaste! 💜';
         $('fbEnlacesList').innerHTML = '';
-        const links = d?.enlaces?.length ? d.enlaces : [{ texto: 'Abrir enlace 💙', url: 'https://www.casagaviota.org' }];
+        const links = (d?.enlaces?.length ? d.enlaces : [{ texto: 'Abrir enlace 💙', url: 'https://www.casagaviota.org' }]).slice(0, MAX_BOTONES);
         links.forEach((l) => agregarEnlace(l.texto, l.url, false, 'fbEnlacesList'));
 
         $('fbPodcastActivo').checked = Boolean(d?.podcastActivo);
         $('fbMsgPodcast').value = d?.mensajePodcast || DEFAULT_PODCAST_MSG;
         $('fbEnlacesPodcastList').innerHTML = '';
-        const pLinks = d?.enlacesPodcast?.length ? d.enlacesPodcast : DEFAULT_PODCAST_LINKS;
+        const pLinks = (d?.enlacesPodcast?.length ? d.enlacesPodcast : DEFAULT_PODCAST_LINKS).slice(0, MAX_BOTONES);
         pLinks.forEach((l) => agregarEnlace(l.texto, l.url, false, 'fbEnlacesPodcastList'));
 
         $('fbMsgExtra').value = d?.mensajeExtra || '';
         $('fbEnlacesExtraList').innerHTML = '';
-        (d?.enlacesExtra || []).forEach((l) => agregarEnlace(l.texto, l.url, false, 'fbEnlacesExtraList'));
+        (d?.enlacesExtra || []).slice(0, MAX_BOTONES).forEach((l) => agregarEnlace(l.texto, l.url, false, 'fbEnlacesExtraList'));
 
+        actualizarBotonesAgregar();
         simPuenteAbierto = false;
         aplicarModoOrigen();
         seleccionarModoEntrega(modoEntregaActual);
@@ -2603,21 +3001,24 @@
       }
 
       function renderPostSeleccionado() {
-        const post = obtenerPost(postSeleccionadoId, tipoOrigenActual);
+        const d = $('fbId').value ? dinamicas.find((x) => x.id === $('fbId').value) : null;
+        const post = obtenerPost(postSeleccionadoId, tipoOrigenActual, d?.mediaInfo);
         const icono = tipoOrigenActual === 'messenger'
           ? '💬'
           : tipoOrigenActual === 'live'
             ? '🔴'
             : (post.id === '*' ? '🌐' : '📘');
+        const img = post.imagenUrl ? `<img src="${esc(post.imagenUrl)}" alt="" onerror="this.remove()">` : '';
         $('fbPostSeleccionadoBox').innerHTML = `
           <div class="fb-selected-post">
             <div class="fb-thumb" style="width:62px;height:62px;background:${post.gradient};">
+              ${img}
               <span class="ico" style="font-size:1.15rem;">${icono}</span>
             </div>
             <div class="fb-selected-info">
               <strong>${esc(post.tituloCorto)}</strong>
               <span>${esc(post.caption)}</span>
-              <span style="font-size:0.73rem;">${esc(post.etiquetaTipo)} · ${esc(post.fecha)}</span>
+              <span style="font-size:0.73rem;">${esc(post.etiquetaTipo)} · ${esc(post.fecha || 'Seleccionado')}</span>
             </div>
           </div>
         `;
@@ -2625,22 +3026,37 @@
 
       function abrirSelectorPosts() {
         const lista = tipoOrigenActual === 'live'
-          ? [obtenerPost('*live', 'live'), ...POSTS_DEMO.filter((p) => p.mediaType === 'LIVE')]
-          : [obtenerPost('*', 'post'), ...POSTS_DEMO];
-        $('fbModalGrid').innerHTML = lista.map((p) => `
-          <button type="button" class="fb-pick-card ${p.id === postSeleccionadoId ? 'selected' : ''}" onclick="FB_DINAMICAS.seleccionarPost('${esc(p.id)}')">
-            <div class="fb-media-box" style="height:110px;background:${p.gradient};">
-              <span class="fb-media-type-pill">${esc(p.etiquetaTipo)}</span>
-              <div class="fb-media-title" style="font-size:0.95rem;">${esc(p.tituloCorto)}</div>
-            </div>
-            <div style="padding:10px;font-size:0.78rem;color:var(--text-muted);">${esc(p.caption.slice(0, 72))}...</div>
-          </button>
-        `).join('');
+          ? [obtenerPost('*live', 'live'), ...postsCuenta.filter((p) => p.mediaType === 'LIVE')]
+          : [obtenerPost('*', 'post'), ...postsCuenta];
+        $('fbModalSub').textContent = `${paginaFB.name} · ${lista.length} opción(es) disponibles.`;
+        $('fbModalGrid').innerHTML = lista.map((p) => {
+          const img = p.imagenUrl ? `<img src="${esc(p.imagenUrl)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+          return `
+            <button type="button" class="fb-pick-card ${p.id === postSeleccionadoId ? 'selected' : ''}" onclick="FB_DINAMICAS.seleccionarPost('${esc(p.id)}')">
+              <div class="fb-media-box" style="height:110px;background:${p.gradient};">
+                ${img}
+                <span class="fb-media-type-pill">${esc(p.etiquetaTipo)}</span>
+                <div class="fb-media-title" style="font-size:0.95rem;">${esc(p.tituloCorto)}</div>
+              </div>
+              <div style="padding:10px;font-size:0.78rem;color:var(--text-muted);">${esc(p.caption.slice(0, 72))}${p.caption.length > 72 ? '...' : ''}</div>
+            </button>
+          `;
+        }).join('');
         $('fbPostsModal').classList.remove('fb-hidden');
       }
 
       function cerrarSelectorPosts() {
         $('fbPostsModal').classList.add('fb-hidden');
+      }
+
+      async function refrescarPostsDesdeModal() {
+        const btn = $('fbRefreshModalBtn');
+        btn.disabled = true;
+        btn.textContent = 'Actualizando...';
+        await cargarPostsReales({ refresh: true });
+        btn.disabled = false;
+        btn.textContent = '↻ Actualizar';
+        abrirSelectorPosts();
       }
 
       function seleccionarPost(id) {
@@ -2660,6 +3076,11 @@
         $('fbPodcastAvisoDirecto').classList.toggle('fb-hidden', !soloUno);
         $('fbExtraAvisoDirecto').classList.toggle('fb-hidden', !soloUno);
         simPuenteAbierto = false;
+        actualizarPreview();
+      }
+
+      function alCambiarFechaExpira() {
+        if (!$('fbExpira').value) $('fbExpiraHora').value = '';
         actualizarPreview();
       }
 
@@ -2703,6 +3124,23 @@
         actualizarPreview();
       }
 
+      function actualizarBotonesAgregar() {
+        const pares = [
+          ['fbEnlacesList', 'fbAddBtnPrincipal', 'fbLimitMsgPrincipal'],
+          ['fbEnlacesPodcastList', 'fbAddBtnPodcast', 'fbLimitMsgPodcast'],
+          ['fbEnlacesExtraList', 'fbAddBtnExtra', 'fbLimitMsgExtra'],
+        ];
+        for (const [listId, btnId, msgId] of pares) {
+          const cont = $(listId);
+          const btn = $(btnId);
+          const msg = $(msgId);
+          if (!cont || !btn) continue;
+          const lleno = cont.children.length >= MAX_BOTONES;
+          btn.classList.toggle('fb-hidden', lleno);
+          if (msg) msg.classList.toggle('fb-hidden', !lleno);
+        }
+      }
+
       function agregarRespuesta(valor = '', enfocar = true) {
         const row = document.createElement('div');
         row.className = 'fb-dyn-row';
@@ -2717,8 +3155,9 @@
 
       function agregarEnlace(texto = '', url = '', enfocar = true, listId = 'fbEnlacesList') {
         const cont = $(listId);
-        if (listId !== 'fbEnlacesList' && cont.children.length >= 3) {
-          mostrarAlerta('Messenger permite máximo 3 botones en esta tarjeta.', false);
+        if (!cont) return;
+        if (cont.children.length >= MAX_BOTONES) {
+          actualizarBotonesAgregar();
           return;
         }
         const row = document.createElement('div');
@@ -2730,6 +3169,7 @@
         `;
         cont.appendChild(row);
         if (enfocar) row.querySelector('input').focus();
+        actualizarBotonesAgregar();
         actualizarPreview();
       }
 
@@ -2740,6 +3180,7 @@
           return;
         }
         btn.parentElement.remove();
+        actualizarBotonesAgregar();
         actualizarPreview();
       }
 
@@ -2749,21 +3190,35 @@
             texto: r.querySelector('.fb-enlace-texto').value.trim(),
             url: r.querySelector('.fb-enlace-url').value.trim(),
           }))
-          .filter((e) => e.texto || e.url);
+          .filter((e) => e.texto || e.url)
+          .slice(0, MAX_BOTONES);
       }
 
       function leerEstadoFormulario() {
+        const post = obtenerPost(postSeleccionadoId, tipoOrigenActual);
+        const expiraEn = $('fbExpira').value;
         return {
-          id: $('fbId').value || `fb_dyn_${Date.now()}`,
+          id: $('fbId').value || null,
           tipoOrigen: tipoOrigenActual,
           mediaId: postSeleccionadoId,
+          subMediaIds: post.subMediaIds || [],
+          mediaInfo: {
+            mediaType: post.mediaType,
+            etiquetaTipo: post.etiquetaTipo,
+            tituloCorto: post.tituloCorto,
+            caption: post.caption,
+            fecha: post.fecha,
+            gradient: post.gradient,
+            permalink: post.permalink || '',
+            subMediaIds: post.subMediaIds || [],
+          },
           nombre: $('fbNombre').value.trim(),
           activa: $('fbActiva').checked,
-          expiraEn: $('fbExpira').value,
-          expiraHora: $('fbExpira').value ? $('fbExpiraHora').value : '',
+          expiraEn,
+          expiraHora: expiraEn ? $('fbExpiraHora').value : '',
           modoCoincidencia: $('fbModo').value,
           palabrasClave: $('fbModo').value === 'cualquiera' ? [] : leerPalabras(),
-          responderPublico: $('fbResponderPublico').checked,
+          responderPublico: tipoOrigenActual === 'messenger' ? false : $('fbResponderPublico').checked,
           respuestasComentario: [...document.querySelectorAll('.fb-resp-input')].map((i) => i.value.trim()).filter(Boolean),
           modoEntrega: tipoOrigenActual === 'messenger' ? 'directo' : modoEntregaActual,
           mensajeInicialDM: $('fbMsgInicial').value.trim(),
@@ -2779,54 +3234,83 @@
         };
       }
 
-      function guardarFormulario(e) {
+      async function guardarFormulario(e) {
         e.preventDefault();
         const data = leerEstadoFormulario();
         if (!data.nombre) return mostrarAlerta('Escribe un nombre para la dinámica.', false);
         if (data.modoCoincidencia !== 'cualquiera' && !data.palabrasClave.length) {
           return mostrarAlerta('Agrega al menos una palabra clave.', false);
         }
-        if (!data.mensajeEntrega) return mostrarAlerta('Escribe el mensaje principal (Paso 6).', false);
-
-        const idx = dinamicas.findIndex((x) => x.id === data.id);
-        if (idx >= 0) {
-          data.stats = dinamicas[idx].stats || { activaciones: 0, entregas: 0 };
-          dinamicas[idx] = data;
-        } else {
-          data.stats = { activaciones: 0, entregas: 0 };
-          dinamicas.unshift(data);
+        if (data.responderPublico && !data.respuestasComentario.length) {
+          return mostrarAlerta('Agrega al menos una respuesta pública o apaga esa opción.', false);
         }
-        DATA_ADAPTER.guardarTodo(dinamicas);
-        actualizarContadores();
-        volverDesdeEditor();
-        mostrarAlerta('Dinámica guardada en el mockup local.');
+        if (!data.mensajeEntrega) return mostrarAlerta('Escribe el mensaje principal (Paso 6).', false);
+        for (const [lista, seccion] of [
+          [data.enlaces, 'Paso 6'],
+          [data.podcastActivo ? data.enlacesPodcast : [], 'Paso 7 (Podcast)'],
+          [data.enlacesExtra, 'Paso 8 (Extra)'],
+        ]) {
+          for (const link of lista) {
+            if (!link.texto || !/^https?:\/\/\S+$/i.test(link.url)) {
+              return mostrarAlerta(`En ${seccion}, cada botón debe tener texto y una URL válida que empiece con https://`, false);
+            }
+          }
+        }
+
+        const btn = $('fbGuardarBtn');
+        const eraEdicion = Boolean(data.id);
+        btn.disabled = true;
+        btn.textContent = 'Guardando...';
+        try {
+          await DATA_ADAPTER.guardarDinamica(data);
+          dinamicas = await DATA_ADAPTER.listarDinamicas();
+          actualizarContadores();
+          volverDesdeEditor();
+          mostrarAlerta(eraEdicion ? 'Cambios guardados correctamente.' : 'Dinámica de Facebook guardada.');
+        } catch (err) {
+          mostrarAlerta(err.message || 'No se pudo guardar la dinámica.', false);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Guardar dinámica';
+        }
       }
 
-      function toggleEstado(id, activa) {
-        const d = dinamicas.find((x) => x.id === id);
-        if (!d) return;
-        d.activa = activa;
-        DATA_ADAPTER.guardarTodo(dinamicas);
-        renderStats();
-        renderLista();
-        renderFeed();
-        renderLive();
-        renderMessenger();
-        mostrarAlerta(activa ? 'Dinámica activada (demo).' : 'Dinámica pausada (demo).');
+      async function toggleEstado(id, activa) {
+        try {
+          await DATA_ADAPTER.cambiarEstado(id, activa);
+          dinamicas = await DATA_ADAPTER.listarDinamicas();
+          actualizarContadores();
+          renderStats();
+          renderLista();
+          renderFeed();
+          renderLive();
+          renderMessenger();
+          mostrarAlerta(activa ? 'Dinámica activada.' : 'Dinámica pausada.');
+        } catch (err) {
+          renderLista();
+          renderFeed();
+          renderLive();
+          renderMessenger();
+          mostrarAlerta(err.message || 'No se pudo cambiar el estado.', false);
+        }
       }
 
-      function eliminar(id) {
+      async function eliminar(id) {
         const d = dinamicas.find((x) => x.id === id);
         if (!d || !confirm(`¿Eliminar "${d.nombre}"?`)) return;
-        dinamicas = dinamicas.filter((x) => x.id !== id);
-        DATA_ADAPTER.guardarTodo(dinamicas);
-        actualizarContadores();
-        renderStats();
-        renderLista();
-        renderFeed();
-        renderLive();
-        renderMessenger();
-        mostrarAlerta('Dinámica eliminada (demo).');
+        try {
+          await DATA_ADAPTER.eliminarDinamica(id);
+          dinamicas = await DATA_ADAPTER.listarDinamicas();
+          actualizarContadores();
+          renderStats();
+          renderLista();
+          renderFeed();
+          renderLive();
+          renderMessenger();
+          mostrarAlerta('Dinámica eliminada.');
+        } catch (err) {
+          mostrarAlerta(err.message || 'No se pudo eliminar la dinámica.', false);
+        }
       }
 
       function volverDesdeEditor() {
@@ -2840,7 +3324,9 @@
         $('fbPrevTabDm').classList.toggle('active', tab === 'messenger');
         $('fbPrevComentario').classList.toggle('fb-hidden', tab !== 'comentario');
         $('fbPrevMessenger').classList.toggle('fb-hidden', tab !== 'messenger');
-        $('fbSimHeaderSub').textContent = tab === 'messenger' ? 'Messenger · En línea' : 'Publicación de Facebook';
+        $('fbSimHeaderSub').textContent = tab === 'messenger'
+          ? 'Messenger · En línea'
+          : (tipoOrigenActual === 'live' ? '🔴 En Vivo de Facebook' : 'Publicación de Facebook');
         actualizarPreview();
       }
 
@@ -2854,13 +3340,13 @@
       }
 
       function renderTarjetaMsg(texto, enlaces) {
-        const links = (enlaces || []).filter((e) => e.texto && e.url);
+        const links = (enlaces || []).filter((e) => e.texto && e.url).slice(0, MAX_BOTONES);
         if (!texto && !links.length) return '';
         if (!links.length) return `<div class="fb-msg-bubble bot">${esc(texto)}</div>`;
         return `
           <div class="fb-msg-card">
             <div class="fb-msg-card-text">${esc(texto || 'Toca el botón para abrir el enlace:')}</div>
-            ${links.slice(0, 3).map((l) => `<a class="fb-msg-card-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)}</a>`).join('')}
+            ${links.map((l) => `<a class="fb-msg-card-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)}</a>`).join('')}
           </div>
         `;
       }
@@ -2877,14 +3363,15 @@
 
       function actualizarPreview() {
         const data = leerEstadoFormulario();
-        const post = obtenerPost(data.mediaId, data.tipoOrigen);
+        const post = obtenerPost(data.mediaId, data.tipoOrigen, data.mediaInfo);
         const inputTxt = $('fbSimInput')?.value || '';
         const ok = coincide(inputTxt, data);
 
-        // 1. Vista Comentario FB
         $('fbSimPostMedia').style.background = post.gradient;
-        $('fbSimPostMedia').textContent = post.tituloCorto;
-        $('fbSimPostMeta').textContent = `${post.etiquetaTipo} · ${post.fecha}`;
+        $('fbSimPostMedia').innerHTML = post.imagenUrl
+          ? `<img src="${esc(post.imagenUrl)}" alt="" onerror="this.remove()">`
+          : esc(post.tituloCorto);
+        $('fbSimPostMeta').textContent = `${post.etiquetaTipo} · ${post.fecha || 'Reciente'}`;
         $('fbSimPostCap').textContent = post.caption;
 
         const respPub = data.respuestasComentario[0] || '¡Listo! Te enviamos Messenger 💙';
@@ -2895,7 +3382,7 @@
           </div>
           ${ok && data.responderPublico ? `
             <div class="fb-cmt-reply">
-              <strong style="color:var(--fb-blue-dark); display:block; font-size:0.72rem;">Casa Gaviota A.C. · Autor</strong>
+              <strong style="color:var(--fb-blue-dark); display:block; font-size:0.72rem;">${esc(paginaFB.name)} · Autor</strong>
               ${esc(respPub)}
             </div>
           ` : ''}
@@ -2905,7 +3392,6 @@
           ${ok ? `<button type="button" class="fb-btn secondary sm" style="width:100%;" onclick="FB_DINAMICAS.cambiarTabPreview('messenger')">Ver cómo llega en Messenger →</button>` : ''}
         `;
 
-        // 2. Vista Messenger
         const esMsgInbox = data.tipoOrigen === 'messenger';
         const html = [];
 
@@ -2928,7 +3414,7 @@
             <div class="fb-msg-card">
               <div class="fb-msg-card-text">${esc(data.mensajeInicialDM || '¡Hola! 💙 Toca el botón para enviarte la info:')}</div>
               <button type="button" class="fb-msg-card-btn" onclick="FB_DINAMICAS.simularClicPuente()">${esc(data.textoBotonInicial)}</button>
-              ${data.invitarSeguir ? `<a class="fb-msg-card-btn" href="https://www.facebook.com" target="_blank" rel="noopener">Ver página 💙</a>` : ''}
+              ${data.invitarSeguir ? `<a class="fb-msg-card-btn" href="${esc(paginaFB.link || 'https://www.facebook.com')}" target="_blank" rel="noopener">Ver página 💙</a>` : ''}
             </div>
           `);
           if (simPuenteAbierto) {
@@ -2946,27 +3432,31 @@
         $('fbSimMsgStream').innerHTML = html.join('');
       }
 
-      function simularRefresco() {
-        mostrarAlerta('Publicaciones demo actualizadas (en producción se leerán de Graph API /me/posts).');
-      }
-
-      function restaurarDemo() {
-        dinamicas = structuredClone(DINAMICAS_INICIALES);
-        DATA_ADAPTER.guardarTodo(dinamicas);
-        actualizarContadores();
-        cambiarVista(vistaActual === 'editor' ? 'posts' : vistaActual);
-        mostrarAlerta('Ejemplos restaurados correctamente.');
-      }
-
-      function init() {
-        dinamicas = DATA_ADAPTER.cargar();
-        actualizarContadores();
-        renderFeed();
+      async function init() {
+        if (location.protocol === 'file:') {
+          entrarModoDemo();
+          return;
+        }
+        const guardada = cargarSesionGuardada();
+        if (guardada?.token) {
+          sesion = guardada;
+          await arrancarAppConectada();
+        } else {
+          mostrarVistaLogin();
+        }
       }
 
       document.addEventListener('DOMContentLoaded', init);
 
       return {
+        iniciarSesion,
+        cerrarSesion,
+        toggleEmergencia,
+        entrarModoDemo,
+        mostrarVistaLogin,
+        cargarPostsReales,
+        cargarMasPosts,
+        refrescarPostsDesdeModal,
         cambiarVista,
         renderFeed,
         renderLista,
@@ -2979,6 +3469,7 @@
         cerrarSelectorPosts,
         seleccionarPost,
         seleccionarModoEntrega,
+        alCambiarFechaExpira,
         toggleRespuestasPublicas,
         togglePodcast,
         toggleInfo,
@@ -2994,8 +3485,6 @@
         simularClicPuente,
         reiniciarSimMessenger,
         actualizarPreview,
-        simularRefresco,
-        restaurarDemo,
       };
     })();
     /* ═══════════════════════════════════════════════════════════════════════

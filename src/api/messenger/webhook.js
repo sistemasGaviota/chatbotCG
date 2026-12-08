@@ -3,6 +3,12 @@ const router = express.Router();
 const { verifySignature } = require('../shared/verifySignature');
 const { plantillaBoton } = require('../../utils/enlaces');
 const { responder, yaProcesado, descargarImagen, enviarConBotones, clasificarAdjuntos } = require('../shared/canal');
+const {
+  manejarEventoFeed,
+  manejarPostbackDinamicaFb,
+  manejarMensajeMessenger,
+  esPostbackDinamicaFb,
+} = require('../facebook/dinamicas');
 
 // Meta verifica el webhook con este GET (se configura en developers.facebook.com)
 router.get('/', (req, res) => {
@@ -41,9 +47,24 @@ const enviarMessenger = (id, texto) => enviarConBotones(texto, {
 async function manejar(body) {
   if (body?.object !== 'page') return;
   for (const entry of body.entry || []) {
+    // 1. Comentarios en publicaciones, álbumes y En Vivo de Facebook (feed)
+    for (const ch of entry.changes || []) {
+      if (ch?.field === 'feed' && ch.value) {
+        try { await manejarEventoFeed(ch.value); }
+        catch (err) { console.error('[FB DINAMICAS] Error en feed:', err.message); }
+      }
+    }
+
     for (const ev of entry.messaging || []) {
       const senderId = ev.sender?.id;
       if (!senderId) continue;
+
+      // 2. Clic en botón puente de dinámicas FB (prefijo "FB_DINAMICA:"): no entra a Gavi
+      if (ev.postback?.payload && esPostbackDinamicaFb(ev.postback.payload)) {
+        try { await manejarPostbackDinamicaFb(senderId, ev.postback.payload); }
+        catch (err) { console.error('[FB DINAMICAS] Error en postback:', err.message); }
+        continue;
+      }
 
       // Botón "Comenzar" de la página: se trata como un saludo
       if (ev.postback) {
@@ -63,6 +84,20 @@ async function manejar(body) {
       if (!texto.trim() && !imagenUrl && !audio) {
         console.log('[MESSENGER] Ignorado: mención, etiqueta u otro adjunto que no se contesta.');
         continue;
+      }
+
+      // 3. Palabra clave en Messenger Inbox (solo si no es crisis ni flujo activo de Gavi)
+      if (texto.trim()) {
+        try {
+          const rFb = await manejarMensajeMessenger({
+            messageId: ev.message.mid,
+            senderId,
+            texto,
+          });
+          if (rFb?.atendido) continue;
+        } catch (err) {
+          console.error('[FB DINAMICAS] Error en Messenger Inbox:', err.message);
+        }
       }
 
       // "fb_" separa las sesiones de Facebook de las de otros canales

@@ -134,9 +134,9 @@ function validarDinamica(body) {
     maxReintentosSeguir = n;
   }
 
-  // Paso 6: mensaje principal (obligatorio). En historias ya existe ventana de 24 h abierta.
+  // Paso 6: mensaje principal (obligatorio, máximo 3 botones por tarjeta en Instagram).
   const esPrivateReplyUnico = tipoOrigen !== 'story' && !pedirSeguir;
-  const maxEnlacesPrincipal = esPrivateReplyUnico ? 3 : 6;
+  const maxEnlacesPrincipal = 3;
   const resEnlaces = validarListaEnlaces(body.enlaces, {
     max: maxEnlacesPrincipal,
     etiqueta: 'el mensaje principal (Paso 6)',
