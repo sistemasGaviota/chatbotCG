@@ -23,6 +23,7 @@ const whatsappWebhook = require('./api/whatsapp/webhook');
 const instagramWebhook = require('./api/instagram/webhook');
 const messengerWebhook = require('./api/messenger/webhook');
 const instagramAdminRouter = require('./api/instagram/adminRoutes');
+const facebookAdminRouter = require('./api/facebook/adminRoutes');
 
 
 const app = express();
@@ -130,6 +131,9 @@ app.post('/api/admin/config/:key/restaurar', auth(), async (req, res) => {
 
 // Publicaciones reales y CRUD de dinámicas de Instagram
 app.use('/api/admin/instagram', instagramAdminRouter);
+
+// Publicaciones reales y CRUD de dinámicas de Facebook
+app.use('/api/admin/facebook', facebookAdminRouter);
 
 // Envio de correos desde la interfaz admin
 app.post('/api/admin/send-campaign', auth(), upload.array('imagen', 10), async (req, res) => {
